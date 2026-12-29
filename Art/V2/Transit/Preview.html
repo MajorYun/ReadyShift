@@ -1,0 +1,99 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RS · 快速整备分层预演</title><style>
+body{background:#0c141b;color:#e6edf0;font:16px system-ui;margin:3vh auto;width:min(96vw,1200px)}header,footer,nav{display:flex;align-items:center;flex-wrap:wrap;gap:14px}b{color:#ffc15c;letter-spacing:2px}span{margin-left:auto;color:#64e3dd}nav{margin:18px 0}button{font:inherit;color:inherit;background:#223340;border:1px solid #466073;padding:8px 16px;cursor:pointer}.on{color:#0f1920;background:#f5bf65}canvas{width:100%;background:#17232d}footer{margin:18px 0}input{accent-color:#55d9d5}#pos{flex:1}p{font-size:14px;color:#a4bac8}</style>
+<header><b>RS　/　快速整备</b>地下输送与升降口　·　比例预演<span id="phase"></span></header>
+<nav><button id="one">单机往返</button><button id="two">双机分层</button><label><input type="checkbox" id="pipe" checked>地下管线</label><span>1 格 = 100 px　·　机身宽 0.36 格</span></nav>
+<canvas width="1200" height="570"></canvas>
+<footer><button id="play">暂停</button><button id="again">重播</button><input type="range" id="pos" aria-label="进度" min="0" max="11" step=".01"><output></output></footer>
+<p>两种方案共用一处出口。双机采用上下分层停放，错峰起降。右侧显示放大的舱口净宽及地下停放示意。节奏仅用于美术比较。</p>
+<script>
+const $=s=>document.querySelector(s),c=$('canvas').getContext('2d'),a={}
+let dual=location.hash.includes('dual'),t=Number(location.hash.split('-')[1])||0,run=!location.hash,last=0
+function box(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
+function text(x,y,s,color='#c4d5df',size=16){c.font=size+'px Microsoft YaHei';c.textAlign='center';c.fillStyle=color;c.fillText(s,x,y)}
+function dot(x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+function img(n,x,y,w,h=w,rot=0){c.save();c.translate(x,y);c.rotate(rot*Math.PI/2);c.drawImage(a[n],-w/2,-h/2,w,h);c.restore()}
+const ease=(x,d)=>.5-.5*Math.cos(Math.PI*Math.max(0,Math.min(1,x/d)))
+const temp=document.createElement('canvas');temp.width=temp.height=256
+function hatch(open){
+ img('Shaft',550,250,100)
+ let m=temp.getContext('2d');m.clearRect(0,0,256,256)
+ m.drawImage(a.DoorL,-Math.round(76*open),0);m.drawImage(a.DoorR,Math.round(76*open),0)
+ m.globalCompositeOperation='destination-in';m.drawImage(a.DoorMask,0,0);m.globalCompositeOperation='source-over';c.drawImage(temp,500,200,100,100)
+}
+function drone(x,y,w,load,release){
+ c.save();c.translate(x,y);c.scale(w/256,w/256);c.translate(-128,-128)
+ function pivot(n,x,y,k){c.save();c.translate(x,y);c.rotate(k);c.drawImage(a[n],-x,-y);c.restore()}
+ c.drawImage(a.Body,0,0)
+ for(let [n,x,k] of [['RotorL',52,1],['RotorR',203,-1]]){dot(x,100,29,'#10171e');pivot(n,x,100,t*22*k)}
+ c.drawImage(a.Eye,0,0)
+ if(load)c.drawImage(a[load],0,0)
+ pivot('ClawL',84,163,release);pivot('ClawR',171,163,-release);c.restore()
+}
+function draw(){
+ const second=dual?4.9:6.65,finish=second+3.25,exit=finish+.25
+ $('#pos').max=exit+1.35
+ box(0,0,1200,570,'#16222b')
+ for(let x=0;x<=1000;x+=100)box(x,0,1,570,'#26343e')
+ for(let y=0;y<=570;y+=100)box(0,y,1000,1,'#26343e')
+ box(1001,0,199,570,'#1e2f3c')
+ text(1100,34,'出口净宽 · 放大')
+ img('Shaft',1100,138,178)
+ drone(1100,138,64,'Case',.1)
+ for(let x of [1061,1139])box(x,83,1,108,'#ffc15c')
+ text(1100,247,'约 0.44 格','#ffc15c')
+ text(1100,302,'地下停放 · 侧视')
+ box(1018,325,164,7,'#6d8594')
+ for(let i=0;i<(dual?2:1);i++){
+ let y=378+i*72
+ box(1031,y+7,138,8,'#536b78');box(1045,y-10,110,12,'#899aa3');box(1078,y-18,44,20,'#ddd9d2');box(1095,y-18,10,20,'#ffb12a')
+ }
+ text(1100,517,dual?'上下两层 · 共用出口':'单层 · 一架往返','#6ce6dd')
+ if($('#pipe').checked){
+ for(let y of [150,450]){img('End',150,y,100,100,2);img('Straight',250,y,100);img('Elbow',350,y,100,100,y===150?2:3)}
+ img('Straight',350,350,100,100,1);img('Tee',350,250,100);img('Straight',450,250,100);img('End',550,250,100)
+ for(let i=0;i<2;i++){
+ let start=i?150:450,l=(i?500:600)*ease(t-1.25-i*.55,1.85)
+ if(l>0&&l<(i?500:600)){let turn=i?300:400;dot(l<200?150+l:l<turn?350:350+l-turn,l<200?start:l<turn?start+(i?1:-1)*(l-200):250,8,i?'#5adbf4':'#ffba38')}
+ }
+ }
+ img('ArmorFront',118,150,144,114);img('RackFront',118,450,144,120)
+ text(118,75,'护甲柜');text(118,368,'长枪柜')
+ text(550,177,'升降口　1 × 1')
+ text(850,74,'快速整备舱　3 × 3')
+ img('Bay',850,250,300)
+ const open=ease(t-2.84,.45)-ease(t-finish,.4)
+ hatch(open)
+ let py=495-245*ease(t,1.25)+245*ease(t-exit,1.3)
+ dot(850,py,35,'#0a1016');dot(850,py,31,'#677a86');dot(850,py-13,21,'#ce9c79')
+ if(t>5.13)img('Vest',850,py-54,197)
+ if(t>second+1.78){box(818,py+16,69,12,'#0c1016');box(822,py+18,60,7,'#abc2ca');box(842,py+24,8,9,'#657788')}
+ let grip=0
+ for(let start of [3.35,second]){let u=t-start;grip=Math.max(grip,ease(u-1.22,.42)-ease(u-1.92,.36))}
+ for(let sign of [1,-1]){
+ let d=sign*34*grip
+ box(850-sign*103+Math.min(0,d),231,Math.abs(d)+2,8,'#0b1014');box(850-sign*103+Math.min(0,d),233,Math.abs(d)+2,4,'#92a3a9')
+ img(sign===1?'ArmL':'ArmR',850+d,250,300)
+ }
+ if(t>1.25&&t<finish)img('Scan',850,217+((t-1.25)%1)*72,300)
+ for(let i=0;i<2;i++){
+ let u=t-(i?second:3.35)
+ if(u<0||u>3.15)continue
+ let k=ease(u-.34,1.26)-ease(u-1.86,1.0),x=550+265*k,y=250-10*k+(u>1.85?68:-60)*Math.sin(k*Math.PI)
+ c.save();c.globalAlpha=Math.min(ease(u,.26),1-ease(u-2.87,.28))
+ dot(x,y+12,14,'#0007')
+ drone(x,y,36,u<1.78?(i?'Case':'Vest'):null,.09+.35*ease(u-1.62,.25));c.restore()
+ }
+ text(530,519,t<3.35?'地下输送　/　按套装分批到达':t<finish?'护甲包先送达，随后交付装备箱':'回收完毕　/　出口关闭','#96bace',15)
+ $('#phase').textContent=t<1.25?'进入圆台':t<3.35?'装备调取':t<5.13?'护甲送装':t<second?'单机返航':t<second+1.78?'装备箱交付':t<finish?'无人机回收':'完成离舱'
+ $('#one').className=dual?'':'on';$('#two').className=dual?'on':''
+ $('#play').textContent=run?'暂停':'播放';$('#pos').value=t;$('output').textContent=t.toFixed(1)+' / '+Number($('#pos').max).toFixed(1)+' s'
+}
+function tick(now){if(run){t+=Math.min(.05,(now-last)/1000);if(t>=+$('#pos').max){t=+$('#pos').max;run=false}}last=now;draw();requestAnimationFrame(tick)}
+function restart(d){dual=d;t=0;run=true}
+$('#one').onclick=()=>restart(false);$('#two').onclick=()=>restart(true);$('#again').onclick=()=>restart(dual)
+$('#play').onclick=()=>{if(t>=+$('#pos').max)t=0;run=!run}
+$('#pos').oninput=e=>{t=+e.target.value;run=false}
+const files={'':'Bay ArmL ArmR Scan Shaft DoorL DoorR DoorMask End Tee Elbow Straight','../DroneLayers/':'Body Eye RotorL RotorR ClawL ClawR Vest Case','../Storage/':'RackFront ArmorFront'}
+Promise.all(Object.entries(files).flatMap(([dir,names])=>names.split(' ').map(n=>new Promise(done=>{let im=a[n]=new Image();im.onload=done;im.src=dir+n+'.png'})))).then(()=>{draw();requestAnimationFrame(tick)})
+</script></html>

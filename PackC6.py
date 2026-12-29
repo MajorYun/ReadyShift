@@ -20,9 +20,19 @@ for phase in ['C1','C2','C3','C4','C5','C6']:
             sources.append(source)
     assert {v.stem for v in tex.glob('*.png')}=={r['Name'] for r in rows}
 files=[f for f in d.rglob('*') if f.is_file()]
-extras=[p/n for n in ['C6.md','Planning/C6.md','Planning/C6-Assets.csv','PackC6.py','CheckC6.ps1','SyncC6.ps1','C5.md','Planning/C5.md','Planning/C5-Assets.csv','PackC5.py','CheckC5.ps1','SyncC5.ps1','C4.md','Planning/C4.md','Planning/C4-Assets.csv','PackC4.py','CheckC4.ps1','SyncC4.ps1','C3.md','Planning/C3.md','Planning/C3-Assets.csv','PackC3.py','CheckC3.ps1','SyncC3.ps1','A4B.md','C1.md','A4.md','CheckC1.ps1','CheckLoadouts.ps1','CheckPacks.ps1','test.ps1','SyncC1.ps1','PreviewC1.ps1','build.ps1','About/Preview.png','Planning/C1.md','Planning/C1-Assets.csv','Planning/C1-Preview.png','PackC2.py','C2.md','CheckC2.ps1','SyncC2.ps1','PreviewC2.ps1','Planning/C2.md','Planning/C2-Assets.csv','Planning/C2-Preview.png']]
+extras = [p / n for n in (
+    'PackC6.py', 'build.ps1', 'test.ps1', 'CheckLoadouts.ps1', 'CheckPacks.ps1',
+    'A4.md', 'A4B.md', 'About/Preview.png', 'TestArmory.xml', 'TestLegacy.xml',
+    'PreviewC1.ps1', 'PreviewC2.ps1', 'Planning/C1-Preview.png', 'Planning/C2-Preview.png',
+)]
+for phase in range(1, 7):
+    extras.extend(p / pattern.format(phase) for pattern in (
+        'C{}.md', 'Planning/C{}.md', 'Planning/C{}-Assets.csv', 'CheckC{}.ps1', 'SyncC{}.ps1',
+    ))
+output = p / 'Dist'
+output.mkdir(exist_ok=True)
 for name,base,contents in [('Command',d.parent,files),('source',p.parent,files+extras+sources+list((p/'Source').glob('*.cs')))]:
-    path=p/f'C6-{name}-local.zip'
+    path=output/f'C6-{name}-local.zip'
     with ZipFile(path,'w',ZIP_DEFLATED) as z:
         for f in sorted(set(contents)):
             z.write(f,f.relative_to(base))

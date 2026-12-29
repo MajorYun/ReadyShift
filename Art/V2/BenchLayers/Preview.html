@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RS · 工位动态分层</title>
+<style>
+*{box-sizing:border-box}body{margin:24px auto;width:min(96vw,1210px);font:15px system-ui;color:#e5eef3;background:#0d151b}header,footer,section{display:flex;align-items:center;gap:16px;flex-wrap:wrap}b{color:#ffbf50;letter-spacing:2px}span{color:#76ece2;margin-left:auto}main{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:20px 0}article{background:#1c2933;padding:12px;display:flex;flex-direction:column;justify-content:center;border:1px solid #34434e}article:nth-child(3){grid-row:1/3;grid-column:3}canvas{width:100%;display:block;margin:8px 0}small{color:#adc1cc}button{background:#263946;color:white;border:1px solid #526776;font:inherit;padding:8px 15px;cursor:pointer}input{accent-color:#53dbd0}#pos{flex:1}p{color:#9eb5c1}@media(max-width:740px){main{display:flex;flex-direction:column}}
+</style>
+<header><b>RS　/　工位美术</b>动态分层预演<span id="state"></span></header>
+<main></main>
+<footer><button id="play">暂停</button><button id="idle">查看原稿</button><input type="range" id="pos" min="0" max="3.99" step=".01" aria-label="进度"><label><input id="light" type="checkbox" checked>工作灯</label><label><input id="fx" type="checkbox" checked>光效</label><label><input id="item" type="checkbox" checked>示意物</label></footer>
+<p>北向视图　·　拖动进度检查活动部件。示意物仅用于对位，未写入贴图。</p>
+<script>
+window.onerror=(m,u,l)=>document.querySelector('#state').textContent=m+l;const $=s=>document.querySelector(s), ids=['GunBench','MeleeBench','Repair','ThrowBench','TacticalBench'],pics=[],contexts=[],tasks=[]
+let t=Number(location.hash.slice(1))||0,playing=!location.hash,idle=false,last=0
+ids.forEach((id,i)=>{
+ let card=document.createElement('article'),h=i===2?512:256
+ card.innerHTML='<section>'+['枪械保养台','近战武器工作台','装备工作台','投掷物工作台','战术设备工作台'][i]+'<span>0'+(i+1)+'</span></section><canvas width="512" height="'+h+'"></canvas><small>'+['台钳夹紧　/　清洁刷往复','砂轮旋转　/　间歇火花','双夹臂　/　纵向扫描','逐格检测　/　网格扫描','检测波形　/　设备状态灯'][i]+'</small>'
+ $('main').append(card);contexts.push(card.querySelector('canvas').getContext('2d'))
+ let a=pics[i]={}
+ for(let k of ['Base','Idle','Lamp','FX',...[['Vise','Brush'],['Hub'],['Left','Right'],[],[]][i]]){let im=a[k]=new Image();tasks.push(new Promise((yes,no)=>{im.onload=yes;im.onerror=()=>no(id+k)}));im.src=id+'/'+k+'.png'}
+})
+const ease=x=>.5-.5*Math.cos(Math.PI*Math.min(1,Math.max(0,x)))
+function render(){
+ const f=Math.floor(t*16)%16,u=ease(Math.min(t,4-t)/.8),show=$('#item').checked
+ contexts.forEach((c,i)=>{
+ let a=pics[i],h=c.canvas.height
+ c.clearRect(0,0,512,h);c.drawImage(idle?a.Idle:a.Base,0,0)
+ if(idle)return
+ function form(d,fill='#53636e'){let p=new Path2D(d);c.fillStyle=fill;c.fill(p);c.lineWidth=3;c.strokeStyle='#0a1016';c.lineJoin='round';c.stroke(p)}
+ if($('#light').checked)c.drawImage(a.Lamp,0,0)
+ if(show){
+ if(i===0){form('M124 133 H291 L311 143 H423 V151 H306 L300 163 H224 L213 185 H194 L197 163 H169 L158 174 H124Z');form('M224 140 H285 V148 H224Z','#b2c5c9')}
+ if(i===1){form('M146 148 L197 134 H356 V156 H197Z','#c6d6da');form('M355 127 H368 V162 H355Z M368 138 H437 V152 H368Z','#917750')}
+ if(i===2){form('M212 181 L169 202 L149 248 L187 266 L202 386 L256 404 L310 386 L325 266 L363 248 L343 202 L300 181 L282 212 H230Z');form('M199 238 L256 255 L313 238 L300 301 L256 317 L212 301Z','#9eadb8');form('M216 335 H296 V363 H216Z','#303d49')}
+ if(i===3){form('M316 133 H380 L390 144 V171 L380 181 H316 L306 171 V144Z');form('M328 134 H342 V180 H328Z','#eaa734')}
+ if(i===4){form('M207 118 H294 V166 H207Z','#28786f');form('M238 127 H266 V155 H238Z','#26313a');for(let k=0;k<5;k++){c.fillStyle='#ffd36d';c.fillRect(215+k*15,159,7,4)}}
+ }
+ if(i===0){c.drawImage(a.Vise,Math.round(9*(1-u)),0);c.drawImage(a.Brush,Math.round(u*(155+48*Math.sin(8*t))),Math.round(42*u))}
+ if(i===1){c.save();c.translate(111,145);c.rotate(t*10);c.drawImage(a.Hub,-111,-145);c.restore()}
+ if($('#fx').checked)c.drawImage(a.FX,f%4*512,Math.floor(f/4)*h,512,h,0,0,512,h)
+ if(i===2){let d=Math.round(u*21);c.drawImage(a.Left,d,0);c.drawImage(a.Right,-d,0)}
+ })
+ $('#pos').value=t;$('#state').textContent=idle?'原稿':(playing?'运行':'暂停')+'　/　'+t.toFixed(2)+' s'
+ $('#play').textContent=playing?'暂停':'播放';$('#idle').textContent=idle?'查看分层':'查看原稿'
+}
+function tick(now){if(playing){t=(t+Math.min(.05,(now-last)/1000))%4;render()}last=now;requestAnimationFrame(tick)}
+$('#play').onclick=()=>{idle=false;playing=!playing;render()}
+$('#idle').onclick=()=>{idle=!idle;playing=false;render()}
+$('#pos').oninput=e=>{playing=idle=false;t=+e.target.value;render()}
+for(let x of document.querySelectorAll('[type=checkbox]'))x.onchange=render
+Promise.all(tasks).then(()=>{render();requestAnimationFrame(tick)}).catch(e=>document.querySelector("#state").textContent=String(e))
+</script></html>

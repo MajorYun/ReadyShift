@@ -1,4 +1,4 @@
-# 历史开发包与大型二进制资源（仅保留源码、脚本和文档）
+# 默认保留本地开发包、编译产物、旧备份和未归类媒体
 *.zip
 *.png
 *.jpg
@@ -7,3 +7,27 @@
 *.html
 *.dll
 *.old
+__pycache__/
+*.pyc
+
+# 游戏实际加载的贴图与封面
+!/Build/ReadyShift/Textures/ReadyShift/**/*.png
+!/Build/ReadyShift/About/Preview.png
+!/About/Preview.png
+
+# 当前设计、导出源图及离线预演
+!/Art/V2/**/*.png
+!/Art/V2/**/Preview.html
+!/Art/Commands.png
+!/Art/Packs.png
+
+# 旧版中仍需复用的母版、图标与文档入口
+!/Art/V1/**/*.png
+!/Art/V1.1/*.png
+!/Art/V1.1/Preview.html
+!/Art/V1.1/ReadyShift.html
+!/Art/V1.2/*.png
+!/Art/V1.2/Station.html
+!/Planning/C1-Preview.png
+!/Planning/C2-Preview.png
+/Dist/

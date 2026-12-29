@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf-8><title>密集存储 · 军械库</title>
+<style>body{background:#091020;color:#e3eef9;font:16px system-ui;margin:24px auto;width:min(96%,1080px)}button,a{display:inline-block;color:#82e6ec;background:#192639;border:1px solid #39546b;padding:8px 14px;cursor:pointer;font:inherit;text-decoration:none;border-radius:6px;margin:4px}button.active{color:#ffc461;border-color:#ffc461}b{color:#ffb72d}img{width:100%;max-height:73vh;object-fit:contain}p{color:#b2c8db}article{display:flex;gap:6px;flex-wrap:wrap}article button{display:flex;gap:5px}i{background:#2c3e52;height:18px;width:10px;border-radius:2px}i.on{background:#48e6e0}</style>
+<nav></nav><h2></h2><article></article><p></p><img><footer>左上为正面，右上为展开示意，左下为侧面，右下为背面。长枪柜端面的枪形与内部首位对应，不另计库存。</footer>
+<script>
+const data=[['Rack','长枪柜',6,4,'列','把'],['Armor','护甲柜',2,4,'轨','件'],['Crate','战术补给箱',3,8,'层','件'],['Station','综合战备柜',6,1,'柜','套']]
+const $=s=>document.querySelector(s),count=data.map(d=>Array(d[2]).fill(d[3]))
+function show(k){
+let [f,t,n,m,u,w]=data[k],a=count[k]
+$('nav').innerHTML='<a href="../Blades12/Preview.html">短兵柜 ↗</a>'+data.map((r,j)=>'<button class="'+(j===k?'active':'')+'" onclick="show('+j+')">'+r[1]+'</button>').join('')+'<a href="../../Command/Preview.html">战术沙盘 ↗</a>'
+$('h2').innerHTML=t+'　<b>'+a.reduce((l,r)=>l+r,0)+' / '+n*m+' '+w+'</b>'
+$('article').replaceChildren()
+a.forEach((v,j)=>{let b=document.createElement('button');b.innerHTML=(j+1)+u+' '+Array.from({length:m},(_,h)=>'<i class="'+(h<v?'on':'')+'"></i>').join('');b.onclick=()=>{a[j]=v?v-1:m;show(k)};$('article').append(b)})
+$('p').textContent='点击上方灯组逐件取出，清空后再点补满。下图为固定结构稿。'
+$('img').src=f+'.png'
+}show(0)
+</script>

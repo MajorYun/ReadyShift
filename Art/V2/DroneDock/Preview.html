@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>整备无人机 · 单井双层</title>
+<style>body{background:#101823;color:#eff6fb;font:16px system-ui;margin:32px auto;width:min(94%,1180px)}h2{font-size:23px}b{color:#ffb525}p{color:#aec4d5;line-height:1.65}main{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}article{background:#1c2939;padding:16px;border-radius:8px}svg,img{width:100%}article p{margin:0;font-size:14px}small{float:right;color:#60eae6;font-weight:400}</style>
+<h2><small>1 × 1 格　/　侧剖示意</small><b>RS　</b>整备无人机 · 共用升降井</h2>
+<main></main>
+<p>青色虚线为升降通道，黄色为活动托臂与接货托盘。按原图比例，井口净宽约 0.44 格，机身展开约 0.36 格。两层共用一个接货位，依次出舱。</p>
+<script>
+const drone=(y,id,open=false)=>`<g transform="translate(170 ${y})" stroke="#080f19" stroke-width="3" fill="#adbacc"><g fill="#526478">${[-1,1].map(s=>`<rect x="${open?s*41-20:s*26-6}" y="${open?-6:-19}" width="${open?40:12}" height="${open?12:38}" rx="5"/>`).join('')}</g><path d="M-22 -13L-13 -22H13L22 -13V12L13 21H-13L-22 12Z"/><path fill="#ffb525" d="M-5 -21H5V-6H-5Z"/><rect x="-15" y="-5" width="30" height="11" rx="5" fill="#46f6fa"/><text x="0" y="17" font-size="11" text-anchor="middle" fill="#101823" stroke="none">${id}</text></g>`
+const tray=y=>`<rect x="132" y="${y}" width="76" height="14" fill="#43546a" stroke="#090f19" stroke-width="3"/><path stroke="#ffb525" stroke-width="6" d="M144 ${y}v14m52 -14v14"/>`
+const phases=[['双层待机','两架收起夹爪，风扇竖折。上层托臂承重。'],['上层取货','侧向托盘送入装备盒，夹爪锁紧后升出。'],['下层补位','托盘和托臂退回井壁，底部升降台上行。']]
+document.querySelector('main').innerHTML=phases.map(([title,cap],i)=>`<article><b>0${i+1}　</b>${title}<svg viewBox="0 0 340 350"><path fill="#0b131f" stroke="#56697c" stroke-width="8" d="M58 86V323H282V86"/><path d="M0 87H96M244 87H340" stroke="#aebaca" stroke-width="15"/><path d="M96 80V315M244 80V315" stroke="#49ccc9" stroke-dasharray="4 6" opacity=".6"/>
+${i===0?'<path d="M96 87H244" stroke="#74889a" stroke-width="11"/>': ''}
+<path d="M0 194H97" stroke="#617186" stroke-width="26"/><path d="M0 194H97" stroke="#162130" stroke-width="19"/>
+${[-1,1].map(s=>`<g transform="translate(170 0) scale(${s} 1)"><path d="M96 108V308" stroke="#37475c" stroke-width="8"/><path d="M108 174H${i?83:16}" stroke="#ffb525" stroke-width="9"/></g>`).join('')}
+${i===0?drone(147,'A'):i===1?drone(147,'A',true)+'<path d="M147 163v27h8m38 -27v27h-8" stroke="#cad5df" stroke-width="5" fill="none"/>'+tray(187)+'<path d="M0 207H211" stroke="#ffb525" stroke-width="6"/>':drone(25,'A',true)+'<path d="M147 39v16h8m38 -16v16h-8" stroke="#cad5df" stroke-width="5" fill="none"/>'+tray(50)}
+${drone(i===2?211:267,'B')}<path d="M170 320V${i===2?240:295}" stroke="#8394a8" stroke-width="18"/><path d="M93 ${i===2?240:295}h154" stroke="#b4c4d3" stroke-width="10"/>
+${i?'<path d="M170 121V83m-10 10l10 -10 10 10" fill="none" stroke="#45e6e0" stroke-width="4"/>':''}</svg><p>${cap}</p></article>`).join('')
+</script>
+<h2>单机接货与双机停放</h2><img src="Dock.png">
+<h2>展开与折叠　<small>俯视　/　正视　/　侧视</small></h2><img src="Views.png">

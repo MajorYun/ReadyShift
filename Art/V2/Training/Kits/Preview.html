@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RS · 训练设施预演</title><style>
+body{background:#0d141a;color:#dce5ea;width:min(95vw,1080px);margin:4vh auto;font:16px system-ui}header,footer,nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap}b{color:#ffb636;letter-spacing:2px}span{margin-left:auto;color:#63e2db}button{font:inherit;color:inherit;background:#24313b;border:1px solid #485661;padding:9px 18px;cursor:pointer}button.on{background:#ffba41;color:#171e24}nav{margin:20px 0}canvas{width:100%;background:#17212b}footer{margin-top:15px}input{accent-color:#61d8cc;flex:1}p{color:#9eb1be}
+</style>
+<header><b>RS　/　训练区</b>器材借还与场地预演<span id="phase"></span></header>
+<nav><button>持械对练</button><button>徒手格斗</button><button>假人单练</button><button>模拟射击</button></nav>
+<canvas width="1080" height="510"></canvas>
+<footer><button id="pause">暂停</button><button id="reset">重播</button><input id="time" aria-label="预演进度" type="range" min="0" max="12" step=".01"><output></output></footer>
+<p id="note"></p>
+<script>
+const $=s=>document.querySelector(s),c=$('canvas').getContext('2d'),a={},tabs=[...document.querySelectorAll('nav button')]
+let m=0,t=0,playing=true,last=0
+const box=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h)},dot=(x,y,r,col)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill()},txt=(x,y,s,col='#b8cbd7')=>{c.fillStyle=col;c.textAlign='center';c.font='17px Microsoft YaHei';c.fillText(s,x,y)},pic=(n,x,y,w,h)=>c.drawImage(a[n],x-w/2,y-h/2,w,h)
+function ease(v){v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)}
+function actor(x,y,dir,color,kit,move){
+ c.save();c.translate(x,y);c.rotate(dir)
+ dot(0,5,32,'#070b1077');dot(0,0,30,'#0b1218');dot(0,0,27,kit?color:'#687b85')
+ box(-16,-20,12,40,kit?'#314359':color)
+ for(let f of [-1,1]){let d=14+(kit?0:move*(f>0?16:0));dot(d,f*21,9,'#121921');dot(d,f*21,6,'#d4a682')}
+ dot(3,0,21,'#11191d');dot(3,0,18,kit?color:'#b98c6d')
+ if(kit){
+ box(10,-15,12,30,'#192831');box(16,-11,3,22,'#8cd4e0')
+ c.save();c.translate(17,20)
+ if(m===3){box(0,-8,50,16,'#dde7ef');box(4,-6,36,10,color);box(47,-7,6,14,'#ff9f24')}
+ else{c.rotate(-1.2+move*.93);box(-9,-7,72,14,'#10171e');box(5,-5,55,10,color);dot(60,0,5,color)}
+ c.restore()
+ }
+ c.restore()
+}
+function draw(){
+ box(0,0,1080,510,'#17232d')
+ for(let x=0;x<1080;x+=90)box(x,0,1,510,'#22323d')
+ for(let y=0;y<510;y+=90)box(0,y,1080,1,'#22323d')
+ let bare=m===1,range=m===3,duo=m<2,active=t>=4&&t<8,u=active?(t-4)*Math.PI:0
+ let borrow=t>=1.6&&t<10.4
+ if(!bare){
+ txt(170,48,range?'靶场器材台':'近战器材台')
+ pic(range?'RangeKit':'SparKit',170,166,196,196)
+ txt(170,286,borrow?(duo?'两套借出':'一套借出'):'可领用',borrow?'#ffbf4d':'#62e8cd')
+ }else{txt(170,168,'日常训练服');txt(170,202,'无需领用器材','#61dfca')}
+ txt(730,49,['持械对练场　/　5 × 3','徒手格斗垫　/　2 × 1','弹簧训练假人','模拟射击道'][m])
+ if(!m)pic('Court',730,260,560,336)
+ if(bare)pic('Mat',730,260,340,170)
+ if(m===2){c.save();c.translate(780,327);c.rotate(.14*Math.pow(Math.sin(u),8));pic('Dummy',0,-70,105,140);c.restore()}
+ if(range){pic('Lane',518,260,100,100);pic('Target',937,260,95,166)
+ if(active){c.globalAlpha=Math.sin(u*2)**8;dot(937,259,21,'#74fff6');c.globalAlpha=1}}
+ for(let i=0;i<(duo?2:1);i++){
+ let sign=i?-1:1,col=i||range?'#408eff':'#ff9332'
+ let w=bare?ease(t/4)-ease((t-8)/4):ease((t-2)/2)-ease((t-8)/2)
+ let h=ease(t/1.4)-ease((t-10.6)/1.4)
+ let startX=170-sign*42,startY=453-104*h
+ let target=[730-sign*(130-76*Math.sin(u/2)**2),730-sign*(64-21*Math.sin(u/2)**2),694,518][m]
+ let x=startX+(target-startX)*w,y=startY+(260-startY)*w+(duo?(i?76:-35):0)*Math.sin(Math.PI*w)
+ if(!m)y+=sign*24*Math.sin(u)
+ actor(x,y,w>.9?(i?Math.PI:0):(t>10.4?Math.PI/2:t<2||t>10?-Math.PI/2:t>8?Math.PI:0),col,borrow&&!bare,Math.pow(Math.sin(u+i*.9),4)*(active?1:0))
+ }
+ $('#phase').textContent=t<2?(bare?'准备':'领用器材'):t<4?'进入场地':t<8?'训练中':t<10?'离场':t<10.5&&!bare?'归还器材':'结束'
+ $('#time').value=t;$('output').textContent=t.toFixed(1)+' / 12 s'
+}
+function run(v){playing=v;$('#pause').textContent=v?'暂停':'继续'}
+function select(i){m=i;t=0;tabs.forEach((b,j)=>b.classList.toggle('on',i===j));$('#note').textContent=['两人共用近战器材台，按护具颜色就位。训练棍与护具成套归还。','保留软垫用于徒手练习。双方穿日常训练服，无需借用装备。','单人从同一座近战器材台领取练习棍和护具，前往假人位。','靶场入口领取模拟训练枪与护目镜。靶心亮起表示命中。'][i];run(true)}
+function loop(now){if(playing)t=Math.min(12,t+Math.min(.05,(now-last)/1000));last=now;if(t>=12)run(false);draw();requestAnimationFrame(loop)}
+tabs.forEach((b,i)=>b.onclick=()=>select(i));$('#reset').onclick=()=>select(m);$('#pause').onclick=()=>{if(t>=12)t=0;run(!playing)};$('#time').oninput=e=>{run(false);t=+e.target.value}
+Promise.all(['RangeKit','SparKit','Court','Mat','Dummy','Lane','Target'].map((n,i)=>{let img=a[n]=new Image();img.src=(i<3?'':'../')+'Directions/'+n+'_'+(n==='Lane'?'east':'north')+'.png';return img.decode()})).then(()=>{select(+location.hash[1]||0);if(location.hash.length>2){t=+location.hash.slice(2);run(false)}draw();requestAnimationFrame(loop)})
+</script></html>

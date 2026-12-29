@@ -1,0 +1,30 @@
+<!doctype html><meta charset=utf-8><title>战术大厅 · 全息沙盘</title>
+<style>body{background:#09131f;color:#e0edf6;font:16px system-ui;width:min(95%,1160px);margin:24px auto}header,main,section{display:flex;align-items:center;gap:12px}header{justify-content:space-between}a,b{color:#68e4e7}h2{margin:0}main{margin-top:20px;align-items:center}article{width:55%;position:relative}aside{flex:1;background:#132336;padding:20px;border-radius:12px}img,svg{width:100%;display:block}svg{position:absolute;inset:0;height:100%}.panel{position:relative;margin:18px 0}button{color:#d4e5ec;background:#1c3045;border:1px solid #3b546b;border-radius:6px;font:inherit;padding:8px 12px;cursor:pointer}button.active{border-color:var(--c);color:var(--c)}section{flex-wrap:wrap;margin-bottom:20px}nav button{display:flex;width:100%;justify-content:space-between;margin:5px 0;align-items:center}i{display:inline-block;width:10px;margin-left:4px;background:#364861;border-radius:1px}p{color:#b0c7d9;line-height:1.7}small{color:#91b1cb}#scan{animation:move 5s linear infinite}@keyframes move{from{transform:translateY(-290px)}to{transform:translateY(290px)}}.pulse{animation:p 1.8s ease-in-out infinite alternate}@keyframes p{to{opacity:.42}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}@media(max-width:800px){main{display:block}article{width:100%}}</style>
+<header><h2><b>RS　</b>战术大厅　/　全息沙盘</h2><a href="../Armory/Expanded/Preview.html">军械库 ↗</a></header>
+<main><article><img src="../Textures/Things/Building/RS/Table_north.png"><svg viewBox="0 0 1024 1024" id="h"></svg></article>
+<aside><section></section><b>墙面战备终端</b><div class="panel"><img src="Panel.png"><svg id="panel" viewBox="0 0 2048 789"></svg></div>
+<nav></nav><p id="note"></p><small>演示地图　·　选择等级可恢复运行</small></aside></main>
+<script>
+const $=s=>document.querySelector(s),names=['日常','戒备','待命','高度戒备','紧急'],colors=['#57e6ce','#65baff','#ffdb63','#ff9944','#ff5964'],notes=['正常排班与整备。','显示整备预检。','暂停新的自动训练，保留进行中的课程。','预检有误时暂缓整队换装。','仅开放现装出发和解散。']
+let lv=3,mode=2
+function bars(x,y,s,n){return colors.map((_,j)=>'<rect x="'+(x+j*1.3*s)+'" y="'+(y-(j+1)*s*.75)+'" width="'+s+'" height="'+(j+1)*s*.75+'" rx="2" fill="'+(j<=n?colors[n]:'#254153')+'"/>').join('')}
+let map='<defs><clipPath id="window"><rect x="230" y="234" width="565" height="552" rx="8"/></clipPath></defs><g clip-path="url(#window)"><rect x="230" y="234" width="565" height="552" fill="#06314a" opacity=".45"/>'
+for(let i=232;i<800;i+=40)map+='<path d="M230 '+i+'H800M'+i+' 230V800" stroke="#1a5469" opacity=".45"/>'
+for(let [x,y,r] of [[275,344,185],[725,715,205],[750,250,126],[225,785,148]]){
+for(let j=0;j<10;j++){
+let d=''
+for(let i=0;i<100;i++){let a=i*Math.PI/50,l=(r-j*r/11)*(1+.14*Math.cos(3*a+y)+.09*Math.sin(5*a)+.06*Math.cos(8*a+x));d+=(i?'L':'M')+(x+l*Math.cos(a))+' '+(y+l*.84*Math.sin(a))}
+map+='<path d="'+d+'Z" fill="#23b6bb" fill-opacity=".05" stroke="#39b7bd" stroke-width="2" opacity=".65"/>'}}
+map+='<path d="M520 200 Q395 350 478 451 T422 630 T341 830" fill="none" stroke="#2089ba" stroke-width="25" opacity=".65"/><g fill="#103b4c" stroke="#85e3eb" stroke-width="3"><path d="M484 379h137v55h70v95h-70v53H479v-80h-54v-55h59Z"/><path d="M503 399h48v41h-48zM567 398h34v42h-34zM632 458h40v48h-40zM504 523h92v37h-92z"/></g>'
+for(let [x,y,n,c] of [[337,426,'A','#74ffc7'],[595,309,'B','#ffcf5c'],[615,656,'C','#88c7ff'],[341,604,'D','#d4b3ff'],[702,399,'E','#ff9c78']])map+='<path d="M'+x+' '+y+'L550 483" stroke="'+c+'" stroke-width="3" stroke-dasharray="7 8"/><circle cx="'+x+'" cy="'+y+'" r="24" fill="#071929" stroke="'+c+'" stroke-width="4"/><text x="'+x+'" y="'+(y+10)+'" font-size="30" text-anchor="middle" fill="'+c+'" font-weight="bold">'+n+'</text>'
+map+='<g fill="none" stroke="#ffda70" stroke-width="5"><circle cx="550" cy="483" r="31" class="pulse"/><path d="M550 462l21 21-21 21-21-21Z" fill="#ffc150"/></g><path id="scan" d="M230 510H795" stroke="#64ffff" stroke-width="4" opacity=".35"/></g>'
+function draw(){
+let c=colors[lv],title='0'+(lv+1)+'　'+names[lv]
+document.body.style.setProperty('--c',c)
+$('section').innerHTML=['断电','待机','运行'].map((m,i)=>'<button class="'+(mode===i?'active':'')+'" onclick="mode='+i+';draw()">'+m+'</button>').join('')
+$('nav').innerHTML=names.map((n,i)=>'<button style="--c:'+colors[i]+'" class="'+(mode===2&&lv===i?'active':'')+'" onclick="lv='+i+';mode=2;draw()"><span>0'+(i+1)+'　'+n+'</span><span>'+colors.map((_,j)=>'<i style="height:'+(6+j*4)+'px;'+(j<=i?'background:'+colors[i]:'')+'"></i>').join('')+'</span></button>').join('')
+$('#note').textContent=mode===2?notes[lv]:mode?'主控席待机，投影暂停。':'投影、屏幕与警报灯熄灭。'
+$('#panel').innerHTML=!mode?'':'<text x="415" y="500" fill="'+(mode===1?'#75b6ca':c)+'" font-weight="bold" font-size="132">'+(mode===1?'待机':title)+'</text>'+(mode===2?bars(1310,550,52,lv)+'<path class="'+(lv===4?'pulse':'')+'" d="M669 210L704 168H1344L1379 210Z" fill="'+c+'"/>':'')
+$('#h').innerHTML=!mode?'':'<g fill="#66e6ef"><rect x="443" y="895" width="138" height="32" rx="5" opacity=".4"/><path d="M340 901h60v16h-60zM624 901h60v16h-60z"/></g>'+(mode===1?'<circle class="pulse" cx="512" cy="510" r="42" stroke="#58c7da" stroke-width="3" fill="none"/>':map+'<g fill="'+c+'" class="'+(lv===4?'pulse':'')+'"><path d="M448 133H577L566 145H458Z M127 451V568L139 558V461Z M897 451V568L885 558V461Z"/><rect x="257" y="704" width="510" height="62" rx="8" fill="#041624" stroke="'+c+'" stroke-width="2"/><text x="279" y="748" font-size="35" font-weight="bold">'+title+'</text></g>'+bars(681,757,12,lv)+bars(496,923,6,lv))
+}draw()
+</script>

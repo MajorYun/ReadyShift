@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RS · 整备无人机</title><style>
+body{margin:4vh auto;width:min(94vw,1080px);font:16px system-ui;color:#e0e9ef;background:#101820}header,footer{display:flex;gap:14px;align-items:center;flex-wrap:wrap}b{color:#ffbf42;letter-spacing:2px}span{margin-left:auto;color:#61dadf}canvas{width:100%;margin:25px 0}input{flex:1;accent-color:#49dfdd}button{color:inherit;background:#263743;padding:8px 14px;font:inherit;border:1px solid #527087;cursor:pointer}p{font-size:14px;color:#adc0cc}</style>
+<header><b>RS　/　整备无人机</b>分层检查<span id="phase"></span></header>
+<canvas width="1080" height="435"></canvas>
+<footer><button id="play">暂停</button><button id="replay">重播</button><input id="time" aria-label="进度" type="range" min="0" max="6" step=".01"></footer><p>三种装载状态同步预演。护甲与装备箱为可替换的示意载荷。</p>
+<script>
+const $=s=>document.querySelector(s),c=$('canvas').getContext('2d'),a={}
+let t=Number(location.hash.slice(1))||0,run=!location.hash,last=0
+const e=x=>(1-Math.cos(Math.PI*Math.max(0,Math.min(1,x))))/2
+function part(n,x,y,angle){c.save();c.translate(x,y);c.rotate(angle);c.drawImage(a[n],-x,-y);c.restore()}
+function draw(){
+ let close=e((t-.65)/.65)-e((t-4.7)/.65),fly=e((t-1.3)/1.1)-e((t-3.6)/1.1)
+ for(let i=0;i<3;i++){
+ c.save();c.translate(i*364,0);c.fillStyle='#1d2b37';c.fillRect(0,0,352,435)
+ c.textAlign='center';c.fillStyle='#c4d9e6';c.font='18px Microsoft YaHei';c.fillText(['空载','护甲','装备箱'][i],176,40)
+ c.fillStyle='#0a141e';c.beginPath();c.ellipse(176,281,112,72,0,0,Math.PI*2);c.fill()
+ c.translate(48,117-fly*(54+4*Math.sin(6*t)))
+ c.drawImage(a.Body,0,0)
+ for(let [side,x,p,s] of [['L',52,84,1],['R',203,171,-1]]){
+ c.fillStyle='#0a0e13';c.beginPath();c.arc(x,100,29,0,Math.PI*2);c.fill()
+ part('Rotor'+side,x,100,s*t*8*Math.PI)
+ }
+ c.globalAlpha=.68+.32*Math.sin(t*2*Math.PI);c.drawImage(a.Eye,0,0);c.globalAlpha=1
+ if(i)c.drawImage(i===1?a.Vest:a.Case,0,0)
+ let angle=(1-close)*.56+close*[0,.08,.16][i]
+ part('ClawL',84,163,angle);part('ClawR',171,163,-angle)
+ c.restore()
+ }
+ $('#play').textContent=run?'暂停':'播放';$('#time').value=t;$('#phase').textContent=t<.65?'待机':t<1.3?'收拢':t<3.6?'升起与悬停':t<4.7?'下降':'释放'
+}
+function tick(now){if(run)t=(t+Math.min(.05,(now-last)/1000))%6;last=now;draw();requestAnimationFrame(tick)}
+$('#play').onclick=()=>run=!run;$('#time').oninput=x=>{run=false;t=+x.target.value};$('#replay').onclick=()=>{run=true;t=0}
+Promise.all(['Body','RotorL','RotorR','ClawL','ClawR','Eye','Vest','Case'].map(n=>new Promise(resolve=>{let m=a[n]=new Image();m.onload=resolve;m.src=n+'.png'}))).then(()=>{draw();requestAnimationFrame(tick)})
+</script></html>

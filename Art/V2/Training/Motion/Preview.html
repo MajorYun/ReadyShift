@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RS · 训练设施分层</title><style>
+body{margin:2vh auto;width:min(96vw,1160px);font:15px system-ui;color:#e4edf2;background:#0c151d}header,footer,section{display:flex;align-items:center;gap:12px;flex-wrap:wrap}b{color:#ffbc4b;letter-spacing:2px}span{margin-left:auto;color:#72e7e2}main{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0}article{background:#192833;border:1px solid #30414c;padding:10px 14px}canvas{width:100%;display:block}button{font:inherit;padding:6px 15px;background:#273b48;border:1px solid #587080;color:inherit;cursor:pointer}input{flex:1;accent-color:#52d9d4}p{color:#98afc0;font-size:14px}@media(max-width:700px){main{grid-template-columns:1fr 1fr}}
+</style>
+<header><b>RS　/　训练设施</b>动态分层预演<span>射击　·　体能　·　对练</span></header>
+<main></main>
+<footer><button id="run">暂停</button><button id="idle">静态原图</button><button id="hit">触发命中与回弹</button><input id="bar" type="range" min="0" max="7.99" step=".01" aria-label="预演时间"><output></output></footer>
+<p>同一时间轴对照九件设施。挡弹板依次展示完好、磨损、破损，状态切换只作美术对照。</p>
+<script>
+const $=s=>document.querySelector(s)
+const list={Target:'Plate Base Hit',Rail:'Carriage Base',Stop:'Worn Broken',Dummy:'Body Spring Base',Weights:'Base Free',Lane:'Busy Active',Mat:'Left Right',Court:'Left Right',Seats:'Left Right'}
+const titles=['固定训练靶','移动靶台','挡弹板','训练假人','负重训练架','射手位','徒手格斗垫','持械对练场','观战长凳']
+let t=Number(location.hash.slice(1))||0,playing=!location.hash,still=false,last=0,manual=-9
+const assets={},tasks=[],cells=[],ease=x=>.5-.5*Math.cos(Math.PI*Math.min(1,Math.max(0,x)))
+Object.entries(list).forEach(([id,names],i)=>{
+ let el=document.createElement('article')
+ el.innerHTML='<section>'+titles[i]+'<span></span></section><canvas width="640" height="314"></canvas>'
+ $('main').append(el)
+ cells.push([id,el.querySelector('canvas').getContext('2d'),el.querySelector('span')])
+ for(let n of ('Idle '+names).split(' ')){let im=assets[id+n]=new Image();tasks.push(new Promise((yes,no)=>{im.onload=yes;im.onerror=()=>no(id+n);im.src=id+'/'+n+'.png'}))}
+})
+function draw(){
+ let u=Math.min((t+1)%2,t>=manual?t-manual:99),pulse=Math.max(0,1-u/.46),swing=.42*Math.exp(-3.4*u)*Math.sin(13*u)
+ cells.forEach(([id,c,tag],i)=>{
+ let im=assets[id+'Idle'],w=im.width,h=im.height,scale=Math.min(556/w,272/h)
+ c.clearRect(0,0,640,314);c.save();c.translate(320,165);c.scale(scale,scale);c.translate(-w/2,-h/2)
+ function part(k,x=0,y=0,a=1){c.globalAlpha=a;c.drawImage(assets[id+k],x,y);c.globalAlpha=1}
+ function target(){c.drawImage(assets.TargetPlate,0,0);c.globalAlpha=pulse;c.drawImage(assets.TargetHit,0,0);c.globalAlpha=1}
+ let label=''
+ if(still){part('Idle');label='原图'}
+ else if(i===0){part('Base');target();label=pulse?'命中':'就绪'}
+ else if(i===1){
+ c.restore();c.save();c.translate(0,151)
+ let dx=153*Math.sin(t*Math.PI/2)
+ part('Base');part('Carriage',dx)
+ c.translate(320+dx,54);c.scale(.52,.52);c.translate(-136,-352)
+ target();label= Math.cos(t*Math.PI/2)>0?'向右滑行':'向左滑行'
+ }else if(i===2){let j=Math.floor(t/2.67);part(['Idle','Worn','Broken'][j]);label=['完好','磨损','破损'][j]}
+ else if(i===3){
+ c.translate(181,382);c.rotate(swing);part('Spring',-181,-382);c.translate(0,-67);c.rotate(swing*.36);part('Body',-181,-315);c.restore();c.save();c.translate(320,165);c.scale(scale,scale);c.translate(-w/2,-h/2);part('Base');label=u<.23?'受力':u<1.2?'回弹':'复位'
+ }else if(i===4){
+ let k=ease((t-1)/1.3)-ease((t-5.2)/1.3)
+ part('Base');part('Free',0,-90*k,1-ease((k-.7)/.3));label=k===1?'使用中':k===0?'在架':t<4?'取下':'归还'
+ }else if(i===5){part('Idle');let j=t<1||t>7?0:t<2||t>6?1:2;if(j)part(j===1?'Busy':'Active');label=['空闲','占用','训练中'][j]}
+ else{part('Idle');let l=t>.6&&t<6.3,r=t>1.6&&t<7.2
+ if(l)part('Left');if(r)part('Right')
+ label=i===8?Number(l)+Number(r)+' / 2 席':l&&r?'双方就位':l||r?'单侧就位':'空闲'
+ }
+ c.restore();tag.textContent=label
+ })
+ $('#bar').value=t;$('output').textContent=t.toFixed(2)+' s';$('#idle').textContent=still?'动态分层':'静态原图';$('#run').textContent=playing?'暂停':'播放'
+}
+function tick(now){if(playing){t+=Math.min(.05,(now-last)/1000);if(t>=8){t-=8;manual=-9}draw()}last=now;requestAnimationFrame(tick)}
+$('#run').onclick=()=>{still=false;playing=!playing;draw()}
+$('#idle').onclick=()=>{still=!still;playing=false;draw()}
+$('#bar').oninput=e=>{t=+e.target.value;manual=-9;still=playing=false;draw()}
+$('#hit').onclick=()=>{if(t>6.5)t=2;manual=t;still=false;playing=true;draw()}
+Promise.all(tasks).then(()=>{draw();requestAnimationFrame(tick)}).catch(e=>$('header span').textContent='缺少图层 '+e)
+</script></html>

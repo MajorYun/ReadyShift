@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RS · 柜体分层</title><style>
+body{background:#0e161e;color:#ecf0f3;font:16px system-ui;margin:3vh auto;width:min(96vw,1120px)}header,footer{display:flex;align-items:center;gap:18px;flex-wrap:wrap}b{color:#ffc252;letter-spacing:2px}span{margin-left:auto;color:#6ce5e2}main{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:20px 0}section{background:#1c2a34;text-align:center;padding:15px 0}canvas{width:100%;display:block}button{background:#304552;color:white;border:1px solid #597082;padding:9px 18px;font:inherit;cursor:pointer}input{accent-color:#4ce5dc}#bar{flex:1}p{color:#98afc0;font-size:14px}@media(max-width:760px){main{grid-template-columns:1fr 1fr}}
+</style>
+<header><b>RS　/　储存设施</b>正面分层预演<span id="state"></span></header>
+<main></main><footer><button id="play">暂停</button><button id="close">关门</button><button id="open">开门</button><input id="bar" aria-label="开合进度" type="range" min="0" max="1" step=".001"><label><input type="checkbox" id="show" checked>展示衣物与装备</label></footer>
+<p>拖动进度检查门板收纳和挂位遮挡。枪械、护甲为占位示意，成品贴图保留空位。</p>
+<script>
+const $=s=>document.querySelector(s),A={},names=['Wardrobe','Locker','Rack','Armor'],titles=['个人衣柜','个人战备柜','六位长枪柜','护甲柜']
+const files=names.flatMap((n,i)=>(i<2?['Base','Left','Right','Mask',i?'Busy':'Display']:['Base','Frame','Mask']).map(f=>n+f))
+const panels=names.map((n,i)=>{let s=document.createElement('section');s.innerHTML='<canvas width="540" height="630"></canvas>'+titles[i];$('main').append(s);return s.firstChild.getContext('2d')})
+let playing=!location.hash,t=location.hash?Number(location.hash.slice(1)):0,last=0
+function overlay(w,h){let b=document.createElement('canvas');b.width=w;b.height=h;return b.getContext('2d')}
+function armor(c,x,y,k){
+ c.save();c.translate(x,y);c.scale(k,k);c.lineJoin='round';c.strokeStyle='#090f17';c.lineWidth=10
+ for(let [d,col] of [['M-58 -168 L-149 -128 -137 -35 -106 -40 -92 125 0 158 92 125 106 -40 137 -35 149 -128 58 -168 42 -117 -42 -117Z','#647883'],['M-97 -104 L0 -69 97 -104 77 0 0 26 -77 0Z','#b2c5c9'],['M-66 39 H66 V91 H-66Z','#384651']]){let p=new Path2D(d);c.fillStyle=col;c.fill(p);c.stroke(p)}
+ c.fillStyle='#ffb62c';c.fillRect(-30,51,60,24);c.restore()
+}
+function draw(){
+ let v=$('#show').checked
+ names.forEach((n,i)=>{
+ let base=A[n+'Base'],w=base.width,h=base.height,c=overlay(w,h),d=panels[i],m=overlay(w,h)
+ c.drawImage(base,0,0)
+ if(i<2){
+ if(v&&!i)c.drawImage(A.WardrobeDisplay,0,0)
+ if(i&&v)armor(c,64,131,.195)
+ let dx=Math.round((i?40:50)*t)
+ m.drawImage(A[n+'Left'],-dx,0);m.drawImage(A[n+'Right'],dx,0)
+ m.globalCompositeOperation='destination-in';m.drawImage(A[n+'Mask'],0,0);c.drawImage(m.canvas,0,0)
+ if(i&&t>0&&t<1)c.drawImage(A.LockerBusy,0,0)
+ }else if(v){
+ if(i===2)[121,229,337,445,552,660].forEach((x,j)=>{
+ if(j===2||j===4)return
+ m.save();m.translate(x,Math.round(455*(1-t)))
+ m.fillStyle='#98afb9';m.strokeStyle='#090e12';m.lineWidth=7
+ let p=new Path2D('M-8 130 H8 V232 H23 V363 L39 388 23 399 10 382 V459 L25 475 V534 H-22 V459 H-14 V369 H-27 V234 H-8Z')
+ m.fill(p);m.stroke(p);m.fillStyle='#3a4857';m.fillRect(-20,251,37,85);m.fillStyle='#f7b53b';m.fillRect(-17,272,32,14);m.restore()})
+ else [246,608].forEach(x=>armor(m,x,384+Math.round(375*(1-t)),.97))
+ m.globalCompositeOperation='destination-in';m.drawImage(A[n+'Mask'],0,0);c.drawImage(m.canvas,0,0)
+ }
+ d.clearRect(0,0,540,630);let k=Math.min(500/w,586/h)
+ d.drawImage(c.canvas,(540-w*k)/2,(630-h*k)/2,w*k,h*k)
+ })
+ $('#bar').value=t;$('#state').textContent='开合　'+Math.round(t*100)+'%'
+ $('#play').textContent=playing?'暂停':'播放'
+}
+function tick(now){if(playing){let z=(now-last)%6000/1000;t=(1-Math.cos(Math.PI*Math.min(1,Math.max(0,Math.min(z,5-z)/1.6))))/2;draw()}requestAnimationFrame(tick)}
+function hold(k){playing=false;t=k;draw()}
+$('#open').onclick=()=>hold(1);$('#close').onclick=()=>hold(0);$('#bar').oninput=e=>hold(+e.target.value)
+$('#show').onchange=draw;$('#play').onclick=()=>{playing=!playing;last=performance.now()-1600*Math.acos(1-2*t)/Math.PI;draw()}
+Promise.all(files.map(n=>{let a=A[n]=new Image();a.src=n+'.png';return a.decode()})).then(()=>{last=performance.now();draw();requestAnimationFrame(tick)})
+</script></html>

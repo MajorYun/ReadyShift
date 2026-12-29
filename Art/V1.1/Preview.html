@@ -1,0 +1,81 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>战备时刻 · V1.1</title>
+<style>
+*{box-sizing:border-box}body{color:#dce9ec;background:#0b1118;margin:0;font:15px 'Microsoft YaHei UI',sans-serif}main{width:min(1150px,96%);margin:3vh auto}header,.buttons{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{padding:10px 0 18px;border-bottom:1px solid #37404a}b{letter-spacing:3px;color:#f5bf58}small,span{color:#99adb9}section{display:grid;grid-template-columns:1.32fr 1fr;gap:22px;padding-top:18px}article{min-width:0}canvas{display:block;width:100%;background:radial-gradient(#243944,#101a22 75%)}h3{margin:0 0 8px;font-size:17px;font-weight:500}button{color:inherit;background:#223442;border:1px solid #425667;padding:9px 14px;cursor:pointer;font:inherit}button:hover,button.on{color:#72f4ff;border-color:#69deec}button:disabled{opacity:.4}#target{width:124px;height:124px}footer{display:flex;gap:16px;align-items:center;margin-top:18px;padding:10px;background:#13202b}p{line-height:1.7;margin:6px 0;color:#b2c5ce}.buttons{margin-top:9px;justify-content:flex-start}@media(max-width:760px){section{grid-template-columns:1fr}}
+</style>
+<main><header><b>READYSHIFT　/　战备时刻</b><small>V1.1　·　离线动态美术预览</small></header><section><article>
+<h3>全息战术沙盘　<span id="state">待机</span></h3><canvas id="table" width="800" height="800"></canvas>
+<div class="buttons"><button onclick="start(0)">断电</button><button onclick="start(1)">启动 / 重播</button><button onclick="start(2)">警戒</button><button id="freeze">暂停</button></div></article>
+<article><h3>六位长枪柜　<span id="count"></span></h3><canvas id="rack" width="768" height="512"></canvas>
+<div class="buttons"><button id="put">挂入一把</button><button id="get">取下一把</button><button id="demo">自动演示</button></div>
+<footer><canvas id="target" width="256" height="256"></canvas><div><h3>装甲训练靶</h3><p>独立命中反馈</p><button id="hit">测试命中</button></div></footer>
+<p>沙盘占地 5×5，枪柜 3×2，靶台 1×1。此处各自放大展示。路线、地形与柜内武器均为演示数据。</p></article></section></main>
+<script>
+const $=id=>document.getElementById(id),ctx=id=>$(id).getContext('2d'),img={},tau=Math.PI*2;
+const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>(x=clamp(x),x*x*(3-2*x));
+let now=0,boot=.6,power=1,paused=false,then=0,shot=-4,num=2,from=2,change=-2,auto=true,next=1;
+function start(m){power=m;boot=now;paused=false;$('freeze').textContent='暂停'}
+$('freeze').onclick=()=>{$('freeze').textContent=(paused=!paused)?'继续':'暂停'};
+function move(n){if(now-change<.92)return;from=num;num=Math.max(0,Math.min(6,n));change=now}
+$('put').onclick=()=>{auto=false;move(num+1)};$('get').onclick=()=>{auto=false;move(num-1)};
+$('demo').onclick=()=>{auto=true;from=num=0;next=now+.2;change=now-2};
+$('hit').onclick=()=>shot=now;
+function line(c,pts,col,w=1){c.strokeStyle=col;c.lineWidth=w;c.beginPath();for(let [x,y] of pts)c.lineTo(x,y);c.stroke()}
+function ring(c,x,y,r,col,w=2,a=0,b=tau){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.arc(x,y,r,a,b);c.stroke()}
+function light(c,x,y,r,k){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,k);g.addColorStop(1,k.slice(0,7)+'00');c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)}
+function table(){
+let c=ctx('table'),t=now-boot,hot=power==2,k=hot?'#ff643c':'#43efff',p=ease(t/.55),h=ease((t-.5)/1.6);
+c.clearRect(0,0,800,800);c.drawImage(img.Table,0,0,800,800);
+$('state').textContent=!power||t<0?'断电':t<2.8?'投影启动中':hot?'警戒':'运行中';
+if(!power||t<0)return;
+c.save();c.globalCompositeOperation='lighter';c.globalAlpha=p;
+for(let i=0;i<4;i++){
+c.save();c.translate(400,400);c.rotate(i*Math.PI/2);c.translate(-400,-400);
+light(c,124,124,52,k);ring(c,124,124,24,k,3,t*1.4,t*1.4+4.9);
+c.shadowColor=k;c.shadowBlur=14;line(c,[[349,105],[451,105]],k,7);c.shadowBlur=0;
+let cone=c.createLinearGradient(124,124,300,300);cone.addColorStop(0,k+'71');cone.addColorStop(1,k+'00');c.fillStyle=cone;
+c.beginPath();c.moveTo(124,124);c.lineTo(349,236);c.lineTo(235,340);c.fill();c.restore()}
+c.beginPath();c.rect(178,178,444,440);c.clip();
+let a=t*.84;let radar=c.createConicGradient(a,400,400);radar.addColorStop(0,k+'00');radar.addColorStop(.86,k+'00');radar.addColorStop(1,k+'5a');c.fillStyle=radar;c.fillRect(178,178,444,440);
+for(let i=1;i<=4;i++)ring(c,400,400,52*i,k+'49',1);
+ring(c,400,400,207,k,2,a,a+1.2);ring(c,400,400,207,k,2,a+Math.PI,a+Math.PI+1.2);
+let sweep=(t*.31%1)*444+178;c.shadowColor=k;c.shadowBlur=10;line(c,[[178,sweep],[622,sweep]],k+'a0',2);c.shadowBlur=0;
+c.globalAlpha=h;
+for(let i=0;i<=35;i++){
+let row=[];for(let j=0;j<=48;j++){
+let x=(j-24)/24,y=(i-17.5)/17.5;
+let z=0;for(let [u,v,r,b] of [[-.43,-.28,.105,99],[.07,-.48,.048,52],[.56,.41,.105,88],[-.51,.67,.07,43],[.81,-.54,.11,58]])z+=b*Math.exp(-((x-u)**2+(y-v)**2)/r);
+z*=1+.075*Math.sin(x*27+y*8)+.06*Math.cos(y*32-x*6);
+row.push([400+x*185,421+y*152-h*(z+8+3*Math.sin(t*1.6))])}
+line(c,row,k+(i%4?'90':'ef'),i%4?1.25:2.1);
+if(i>0)for(let j=0;j<=48;j+=2)line(c,[prev[j],row[j]],k+'50',1);
+var prev=row}
+for(let y=178;y<622;y+=5)line(c,[[178,y],[622,y]],k+'0c');
+let pts=[[248,486],[345,438],[404,365],[480,315],[536,251]];
+c.setLineDash([8,7]);c.lineDashOffset=-t*20;c.shadowColor='#11dcff';c.shadowBlur=7;
+for(let i=1;i<5;i++){let s=ease((t-1.7-i*.21)/.32),[x,y]=pts[i-1];line(c,[[x,y],[x+(pts[i][0]-x)*s,y+(pts[i][1]-y)*s]],'#bffaff',3)}
+c.setLineDash([]);
+pts.forEach(([x,y],i)=>{c.globalAlpha=ease((t-1.7-i*.21)/.24);let f=hot?'#ff3d11':'#ffaf17';light(c,x,y,20,f);ring(c,x,y,8,f,4);line(c,[[x,y],[x,y-22]],f,2);line(c,[[x-5,y-22],[x,y-29],[x+5,y-22],[x-5,y-22]],'#ffe487',3);if(i==4)ring(c,x,y,15+15*(t%1),f+'aa',2)});
+c.restore()
+}
+function cabinet(){
+if(auto&&now>=next){if(num==6){num=from=0;next=now+.6}else{move(num+1);next=now+(num==6?2.7:1.15)}}
+let c=ctx('rack');c.clearRect(0,0,768,512);c.fillStyle='#101922';c.fillRect(76,58,610,386);c.drawImage(img.Rack,0,0,768,512);
+for(let i=0;i<Math.max(from,num);i++){
+let f=i<Math.min(from,num)?1:num>from?clamp((now-change)/.9):1-clamp((now-change)/.9);
+if(!f)continue;
+let x=136+99*i,d=ease(f/.73),l=ease((f-.73)/.23);
+c.save();c.translate(x,419+180*(1-d)-Math.sin(d*Math.PI)*30);c.rotate((1-d)*.22);c.globalAlpha=ease(f/.3);
+let gun=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(x,y,w,h);c.strokeStyle='#070b10';c.lineWidth=3;c.strokeRect(x,y,w,h)};
+let trim=['#b2bcc3','#a97747','#758479'][i%3];
+gun(-9,-302,16,153,'#8896a0');gun(-11,-310,20,36,'#535b65');gun(-18,-242,33,110,trim);
+for(let j=0;j<6;j++)gun(-10,-230+j*12,10,4,'#232e32');
+gun(-20,-158,40,92,'#657480');gun(-16,-140,10,50,trim);gun(19,-149,22,29,'#46535a');gun(18,-89,16,33,'#414d52');gun(-31,-167,12,60,'#445261');gun(-19,-66,33,63,trim);gun(-23,-13,42,11,'#373f49');
+c.restore();for(let side of [-1,1]){c.fillStyle='#edad37';c.fillRect(x+side*33-(side>0?14*l:0),224,14*l+2,15)}
+if(l>.7)light(c,x,91,12,'#30ffd7')}
+$('count').textContent=num+' / 6';$('put').disabled=num==6;$('get').disabled=num==0;
+let g=ctx('target');g.clearRect(0,0,256,256);g.drawImage(img.Target,0,0,256,256);
+let u=now-shot;if(u<.65){g.globalAlpha=1-u/.65;light(g,128,98,60,'#ffac2f');ring(g,128,98,12+u*56,'#ffe38a',4);g.globalAlpha=1}
+}
+function loop(ms){if(!paused){now+=Math.min(.05,(ms-then)/1000);table();cabinet()}then=ms;requestAnimationFrame(loop)}
+Promise.all(['Table','Rack','Target'].map(k=>{img[k]=new Image;img[k].src=k+'.png';return img[k].decode()})).then(()=>requestAnimationFrame(loop))
+</script></html>

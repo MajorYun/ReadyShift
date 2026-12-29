@@ -17,7 +17,7 @@
 
 ## 验证
 
-从桌面 RS 运行 ./ReadyShift/build.ps1，随后分别运行 ./ReadyShift/CheckLoadouts.ps1、./ReadyShift/CheckC1.ps1、./ReadyShift/CheckPacks.ps1。./ReadyShift/test.ps1 与 ./ReadyShift/test.ps1 -Standalone 各用一个新 PowerShell 进程。打包命令为 python ReadyShift/PackA4B.py。
+从桌面 RS 运行 ./ReadyShift/build.ps1，随后分别运行 ./ReadyShift/CheckLoadouts.ps1、./ReadyShift/CheckC1.ps1、./ReadyShift/CheckPacks.ps1。./ReadyShift/test.ps1 与 ./ReadyShift/test.ps1 -Standalone 各用一个新 PowerShell 进程。打包命令为 python ReadyShift/PackC6.py（当前整合版，输出到 Dist）。
 
 离线覆盖预设与背具轮换、归属、双柜路由、重复出战、丢失柜子时保留原 ID、快照序列化、旧档字段迁移、征召触发和安全计时。未在实际游戏地图验证寻路、操作过程读档、真实物品回退、侧背遮挡及其他装备模组行为。
 

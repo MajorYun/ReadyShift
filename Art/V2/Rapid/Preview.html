@@ -1,0 +1,73 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RS · 快速整备舱</title>
+<style>
+body{background:#0c1218;color:#e2ebef;font:16px system-ui;margin:4vh auto;width:min(94vw,1080px)}
+header,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}b{color:#ffba40;letter-spacing:2px}span{color:#69e7e4;margin-left:auto}
+canvas{width:100%;margin:18px 0;border:1px solid #33424d}button{color:inherit;background:#243340;border:1px solid #526573;padding:9px 18px;font:inherit;cursor:pointer}button:first-child{background:#ffc054;color:#131921}input{accent-color:#46dcd9}#seek{flex:1;min-width:120px}p{color:#99aebd;font-size:14px}
+</style>
+<header><b>RS　/　战备系统</b> 快速整备舱 · 动作预演<span id="status"></span></header>
+<canvas width="1080" height="520"></canvas>
+<footer><button id="go">征召重演</button><button id="pause">暂停</button><input aria-label="进度" id="seek" type="range" min="0" max="10" step=".01" value="0"><label><input type="checkbox" id="pipes" checked>地下管线</label></footer>
+<p>示例预设　/　步枪 ＋ 胸甲　　双机分送，同一升降口依次出舱。时间仅供美术预演，柜体和人物为示意。</p>
+<script>
+const $=s=>document.getElementById(s), c=document.querySelector('canvas').getContext('2d'),a={}
+const files=['RapidBay','LiftOpen','LiftClosed','DressingDroneIcon']
+let t=Math.max(0,Math.min(10,Number(location.hash.slice(1))||0)),play=!t,last=0
+const q=(v,d)=>Math.max(0,Math.min(1,v/d)),ease=(v,d)=>{let k=q(v,d);return k*k*(3-2*k)}
+function box(x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
+function circle(x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+function label(x,y,s,col='#c1d3de'){c.fillStyle=col;c.font='17px Microsoft YaHei, sans-serif';c.textAlign='center';c.fillText(s,x,y)}
+function item(i,x,y){
+ c.save();c.translate(x,y);c.strokeStyle='#080e15';c.lineWidth=3;c.fillStyle=i?'#9faebb':'#667888'
+ let d=i?'M-12 -18 L-22 -11 -16 3 -12 2 -11 18 11 18 12 2 16 3 22 -11 12 -18 6 -12 -6 -12Z':'M-34 -6 H12 V-3 H36 V2 H11 L3 5 6 13 -3 13 -6 5 -14 5 -18 12 -24 12 -21 3 -34 7Z'
+ let p=new Path2D(d);c.fill(p);c.stroke(p);box(-9,-4,18,4,i?'#ffd060':'#9cf4ff');c.restore()
+}
+function draw(){
+ box(0,0,1080,520,'#151f28')
+ for(let x=0;x<1080;x+=100)box(x,0,1,520,'#24313b')
+ for(let y=0;y<520;y+=100)box(0,y,1080,1,'#24313b')
+ const open=ease(t-3.6,.45)-ease(t-8.1,.45)
+ for(let i=0;i<2;i++){
+ let y=150+200*i
+ if($('pipes').checked){
+ for(let [w,color] of [[26,'#091117'],[19,'#415364'],[12,'#142431']]){
+ c.beginPath();c.moveTo(181,y);c.lineTo(336,y);c.lineTo(336,250);c.lineTo(550,250);c.strokeStyle=color;c.lineWidth=w;c.stroke()}
+ let l=469*ease(t-1.7-(1-i)*.5,1.8)
+ if(l>0&&l<469)circle(l<155?181+l:l<255?336:336+l-255,l<155?y:l<255?y+(i?-1:1)*(l-155):250,8,i?'#ffbb40':'#65ffff')
+ }
+ box(51,y-54,148,108,'#070e14');box(56,y-49,138,98,'#586370');box(63,y-42,124,84,'#24303b')
+ for(let j=0;j<4;j++)box(69+j*30,y-35,23,70,'#17212c')
+ box(107,y+42,36,4,t<1.7+(1-i)*.5?'#75f3ee':'#feaf37')
+ if(t<1.7+(1-i)*.5)item(i,125,y)
+ label(125,y-70,i?'护甲柜':'枪械柜')
+ }
+ label(442,307,$('pipes').checked?'地下输送管':'')
+ label(550,179,'无人机升降口');label(850,72,'快速整备舱')
+ c.drawImage(a.RapidBay,700,100,300,300)
+ c.drawImage(a.LiftOpen,500,200,100,100)
+ c.save();c.beginPath();c.rect(500,200,100,100);c.clip()
+ for(let i=0;i<2;i++)c.drawImage(a.LiftClosed,i*128,0,128,256,500+i*50+(i?1:-1)*open*50,200,50,100)
+ c.restore()
+ const y=460-210*ease(t,1.65)+210*ease(t-8.4,1.6)
+ circle(850,y,37,'#0a0f16');circle(850,y,33,'#655747');circle(850,y-14,22,'#c39675')
+ if(t>=5.6)item(1,850,y+10)
+ if(t>=7.1)item(0,853,y+24)
+ for(let i=0;i<2;i++){
+ let u=t-4-i*1.5
+ if(u<0||u>2.55)continue
+ let k=ease(u-.32,1.28)-ease(u-1.74,.81),x=550+273*k,dy=250-44*k+(u>1.74?68:-45)*Math.sin(k*Math.PI)
+ c.save();c.globalAlpha=Math.min(q(u,.32),q(2.55-u,.24))
+ circle(x,dy+23,26,'#0007');c.drawImage(a.DressingDroneIcon,x-37,dy-37,74,74)
+ if(u<1.6)item(1-i,x,dy+26)
+ c.restore()
+ }
+ $('status').textContent=t<1.7?'01　征召 · 进入圆台':t<3.6?'02　按预设调取装备':t<4?'03　开启升降口':t<5.6?'04　护甲送装':t<7.1?'05　武器交付':t<8.4?'06　无人机回收':'07　整备完成 · 离舱'
+ $('seek').value=t
+}
+function run(v){play=v;$('pause').textContent=v?'暂停':'继续'}
+function tick(now){if(play)t=Math.min(10,t+Math.min(.05,(now-last)/1000));last=now;if(t>=10)run(false);draw();requestAnimationFrame(tick)}
+$('pause').onclick=()=>{if(t>=10)t=0;run(!play)}
+$('go').onclick=()=>{t=0;run(true)}
+$('seek').oninput=e=>{t=+e.target.value;run(false)}
+Promise.all(files.map(f=>{let im=a[f]=new Image();im.src=f+'.png';return im.decode()})).then(()=>{run(play);draw();requestAnimationFrame(tick)})
+</script></html>

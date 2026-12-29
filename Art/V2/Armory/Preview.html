@@ -1,0 +1,49 @@
+<!doctype html><meta charset="utf-8"><title>军械库 · 陈列与转运</title>
+<style>
+body{margin:26px auto;background:#0c1621;color:#e9f0f6;width:min(95%,1200px);font:16px system-ui}h2{font-size:21px}b{color:#ffb32b}small{float:right;color:#6edbd9}main{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}article{background:#1a2836;padding:16px;border-radius:9px;text-align:center}canvas,img{display:block;width:100%;margin:10px auto}button{font:inherit;padding:6px 11px;background:#273c4c;border:1px solid #516576;border-radius:5px;color:inherit;cursor:pointer;margin:3px}button:hover,button.on{background:#175057;border-color:#47d8cf}p{color:#aec1d3}section{display:flex;gap:12px;align-items:center}section img{width:30%;height:185px;object-fit:contain}summary{cursor:pointer;padding:14px}details{border-bottom:1px solid #364657} @media(max-width:820px){main{grid-template-columns:1fr}}
+</style>
+<h2><small>正面分层　/　状态预演</small><b>RS　</b>军械库 · 陈列与转运</h2>
+<main>
+<article>短兵架<canvas width="760" height="760"></canvas><div id="slots"></div></article>
+<article>战术补给箱<canvas width="760" height="760"></canvas><button id="box">开合箱盖</button></article>
+<article>综合战备柜<canvas width="760" height="760"></canvas><button id="door">滑门</button><button id="armor">取还护甲</button><button id="light">占用灯</button></article>
+</main>
+<p>点击装备名称可单独取放。下方三视图沿用原柜体，按正面、侧面、背面排列。</p>
+<div id="views"></div>
+<h2><b>01　</b>地下转运接口</h2><img src="Ports.png">
+<p>左侧短兵架与中央补给箱各用一条窄升降通道。右侧综合战备柜的两个出口共用宽滚筒托盘。</p>
+<script>
+const $=id=>document.getElementById(id),assets={},ctx=Array.from(document.querySelectorAll('canvas'),e=>e.getContext('2d'))
+let on=[1,1,1],lit=true,vest=true,open=1,lid=1,slide=1,up=1
+for(let [i,n] of ['短剑','手斧','警棍'].entries()){let b=document.createElement('button');b.textContent=n;b.className='on';b.onclick=()=>{on[i]^=1;b.classList.toggle('on')};$('slots').append(b)}
+for(let [n,t] of Object.entries({Blades:'短兵架',Crate:'战术补给箱',Station:'综合战备柜'}))$('views').innerHTML+='<details><summary>'+t+' · 三视图</summary><section>'+['Front','Side','Back'].map(s=>'<img src="../Storage/'+n+s+'.png">').join('')+'</section></details>'
+$('door').onclick=()=>open^=1
+$('box').onclick=()=>lid^=1
+$('light').onclick=()=>lit=!lit
+$('armor').onclick=()=>vest=!vest
+let c
+function put(n,...args){c.drawImage(assets[n],...args)}
+function draw(){
+for(let x of ctx)x.clearRect(0,0,760,760)
+c=ctx[0];c.save();c.translate(38,21);put('Blades',0,0)
+if(on[0]){c.save();c.translate(169,361);c.rotate(Math.PI);put('Sword',-70,-175,140,350);c.restore()}
+if(on[1])put('Axe',268,213,151,344)
+if(on[2])put('Baton',487,213,65,366)
+c.restore()
+c=ctx[1];c.save();c.translate(14,691);c.scale(.6,.6)
+if(up<.005)put('Crate',0,-694,1220,694)
+else{put('Face',0,-449);put('Tray',0,-449-242*up,1220,242*up+1);put('Lid',0,-449-242*up-(245+105*up),1220,246+105*up)}
+c.restore()
+c=ctx[2];c.save();c.translate(20,20);c.scale(1.2,1.2);put('Base',0,0)
+c.lineWidth=7;c.strokeStyle='#94969b';c.beginPath();c.moveTo(105,112);c.lineTo(105,143);c.moveTo(51,168);c.lineTo(105,140);c.lineTo(159,168);c.stroke();put('Olive',45,147,120,146);put('Pouch',49,420,111,100)
+if(vest){put('Blue',251,128,147,170);put('Olive',419,129,145,168)}
+c.save();c.beginPath();c.rect(40,91,130,447);c.clip();put('Left',40-65*slide,91);put('Right',105+65*slide,91);c.restore()
+c.fillStyle=lit?'#ffb128':'#39d6d9';c.fillRect(378,37,52,6);c.restore()
+}
+if(location.hash==='#closed'){for(let b of slots.children)b.click();open=slide=lid=up=0;lit=vest=false}
+let last=0
+function loop(t){let v=Math.min(.12,(t-last)/420);last=t
+if(open!=slide||up!=lid){slide+=Math.sign(open-slide)*Math.min(v,Math.abs(open-slide));up+=Math.sign(lid-up)*Math.min(v,Math.abs(lid-up))}
+draw();requestAnimationFrame(loop)}
+Promise.all('Sword Axe Baton Blue Olive Pouch Base Left Right Lid Tray Face Blades Crate'.split(' ').map(n=>{let a=assets[n]=new Image();a.src=(['Blades','Crate'].includes(n)?'../Storage/'+n+'Front':n)+'.png';return new Promise((resolve,reject)=>{a.onload=resolve;a.onerror=()=>reject(n);if(a.complete&&a.naturalWidth)resolve()})})).then(()=>{draw();requestAnimationFrame(loop)}).catch(e=>document.querySelector("p").textContent=e)
+</script>
