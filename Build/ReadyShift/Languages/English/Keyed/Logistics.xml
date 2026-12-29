@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <RSC2_Muster>Muster</RSC2_Muster>
+  <RSC2_Depot>Armory</RSC2_Depot>
+  <RSC2_MusterTip>Select people and a rally point. Change gear first or move immediately.</RSC2_MusterTip>
+  <RSC2_DepotTip>Inspect registered storage, reservations, loans and returns.</RSC2_DepotTip>
+  <RSC2_Loans>Loans</RSC2_Loans>
+  <RSC2_Loan>Loan</RSC2_Loan>
+  <RSC2_Free>Available</RSC2_Free>
+  <RSC2_Private>Private</RSC2_Private>
+  <RSC2_Storage>Stored</RSC2_Storage>
+  <RSC2_Allocate>Reserve for…</RSC2_Allocate>
+  <RSC2_Release>Release</RSC2_Release>
+  <RSC2_ReleaseTip>Clear this record? The item will stay where it is. Return it manually.</RSC2_ReleaseTip>
+  <RSC2_Lost>Not located</RSC2_Lost>
+  <RSC2_NoRack>Original rack unavailable</RSC2_NoRack>
+  <RSC2_Reserved>Reserved</RSC2_Reserved>
+  <RSC2_Issued>Issued</RSC2_Issued>
+  <RSC2_Transit>Return due</RSC2_Transit>
+  <RSC2_BadCell>No accessible rally position nearby</RSC2_BadCell>
+  <RSC2_Occupied>Already assigned or busy</RSC2_Occupied>
+  <RSC2_Changing>Changing</RSC2_Changing>
+  <RSC2_March>En route</RSC2_March>
+  <RSC2_Arrived>Arrived</RSC2_Arrived>
+  <RSC2_Interrupted>Interrupted</RSC2_Interrupted>
+  <RSC2_Returning>Returning</RSC2_Returning>
+  <RSC2_Cancel>Cancel</RSC2_Cancel>
+  <RSC2_Choose>Select colonists for this order</RSC2_Choose>
+  <RSC2_OnlyOrders>Orders only</RSC2_OnlyOrders>
+  <RSC2_OnlyLoans>Loans only</RSC2_OnlyLoans>
+  <RSC2_All>Select shown</RSC2_All>
+  <RSC2_None>Clear</RSC2_None>
+  <RSC2_Selected>Selected</RSC2_Selected>
+  <RSC2_MusterHint>Choose an order, then a rally point. Times exclude travel.</RSC2_MusterHint>
+  <RSC2_DepotHint>Reserve gear for the next change. Personal storage is read-only.</RSC2_DepotHint>
+  <RSC2_StockHint>Borrowers return items to the original rack. Blocked returns retry.</RSC2_StockHint>
+  <RSC2_Empty>No matching colonists.</RSC2_Empty>
+  <RSC2_NoStock>No results. Link a shelf, check its filter and allow time for hauling.</RSC2_NoStock>
+  <RSC2_Equip>Equip and muster</RSC2_Equip>
+  <RSC2_Now>Move as equipped</RSC2_Now>
+  <RSC2_CancelGroup>Cancel selected</RSC2_CancelGroup>
+  <RSC2_Recall>Stand down and return</RSC2_Recall>
+</LanguageData>

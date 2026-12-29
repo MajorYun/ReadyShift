@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ModMetaData>
+  <name>战备时刻 · ReadyShift [C6]</name>
+  <author>Major</author>
+  <packageId>major.readyshift</packageId>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <modDependencies><li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName></li></modDependencies>
+  <loadAfter><li>brrainz.harmony</li><li>ludeon.rimworld</li><li>petetimessix.simplesidearms</li><li>syrus.simplesidearmsswitchweapon</li><li>none1637.icanequip</li><li>vanillaexpanded.skills</li><li>co.uk.epicguru.meleeanimation</li><li>og.repair.your.gear</li></loadAfter>
+  <description>Major 私人自用 · C6 小队指挥。支持分队、职业模板、五级战备和紧急召回。支持耐久修复和限时保养。支持双人训练、教官和观战。支持单人射击、格斗、负重训练与每日排班。沙盘支持公共库存、实物借还和多人集结。卧室衣柜管理多套日常服装，战备柜暂存出战前穿戴。研究多元分析仪后在杂项建造全息战术沙盘，管理本地图的个人整备与设施连接。保留 A1 至 A4 功能。</description>
+</ModMetaData>
+

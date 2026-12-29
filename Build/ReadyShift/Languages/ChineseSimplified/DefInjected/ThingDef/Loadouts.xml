@@ -1,0 +1,8 @@
+<LanguageData>
+  <RS_Wardrobe.label>个人衣柜</RS_Wardrobe.label>
+  <RS_Wardrobe.description>卧室里的私人衣柜，容纳 12 件物品。绑定后可在个人整备中管理和更换多套日常穿搭。请留出正面的操作格。</RS_Wardrobe.description>
+  <RS_Locker.label>个人战备柜</RS_Locker.label>
+  <RS_Locker.description>容纳 24 件物品。出战时暂存实际穿戴的便服，战后在同一座柜子换回。请留出正面的操作格。</RS_Locker.description>
+  <RS_FieldLocker.label>个人战备柜</RS_FieldLocker.label>
+  <RS_FieldLocker.description>容纳 24 件物品。出战时暂存实际穿戴的便服，战后在同一座柜子换回。请留出正面的操作格。</RS_FieldLocker.description>
+</LanguageData>

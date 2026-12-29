@@ -1,0 +1,33 @@
+<LanguageData>
+  <RSC3_Train>Training schedule</RSC3_Train>
+  <RSC3_Tip>Link a firing position, dummy or weight rack first. Each daily slot requests one hour of practice when idle. Replacement uses the selection above.</RSC3_Tip>
+  <RSC3_Now>Train now</RSC3_Now>
+  <RSC3_Once>Order one hour of solo practice.</RSC3_Once>
+  <RSC3_Fault>Repair, allow and clear access first.</RSC3_Fault>
+  <RSC3_Blocked>Keep the lane clear. Align target 3–12 tiles ahead with backstop directly behind.</RSC3_Blocked>
+  <RSC3_Clear>Ready for practice</RSC3_Clear>
+  <RSC3_Unfit>Unavailable, unsafe or needs rest</RSC3_Unfit>
+  <RSC3_Busy>Another order takes priority</RSC3_Busy>
+  <RSC3_Taken>Station occupied or inaccessible</RSC3_Taken>
+  <RSC3_RangeKit>No available shooting kit stand</RSC3_RangeKit>
+  <RSC3_SparKit>No available sparring kit stand</RSC3_SparKit>
+  <RSC3_Fitness>Conditioning</RSC3_Fitness>
+  <RSC3_Conflict>Trainee or station already booked for this hour.</RSC3_Conflict>
+  <RSC3_Empty>A colonist and a linked practice station are required.</RSC3_Empty>
+  <RSC3_Add>Add daily</RSC3_Add>
+  <RSC3_Rest>Rest</RSC3_Rest>
+  <RSC3_Immune>Immunity gain</RSC3_Immune>
+  <RSC3_Hours>Effective hours</RSC3_Hours>
+  <RSC3_Left>Remaining today</RSC3_Left>
+  <RSC3_Joy>Recreation only</RSC3_Joy>
+  <RSC3_Lift>Conditioning only</RSC3_Lift>
+  <RSC3_XP>Base XP 180/h</RSC3_XP>
+  <RSC3_Plan>Daily roster    /    Pausing affects future sessions only</RSC3_Plan>
+  <RSC3_Detached>Unlinked</RSC3_Detached>
+  <RSC3_Paused>Paused</RSC3_Paused>
+  <RSC3_Doing>Training</RSC3_Doing>
+  <RSC3_Resume>Resume</RSC3_Resume>
+  <RSC3_Pause>Pause</RSC3_Pause>
+  <RSC3_Swap>Replace</RSC3_Swap>
+  <RSC3_Delete>Remove</RSC3_Delete>
+</LanguageData>

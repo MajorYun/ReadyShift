@@ -1,0 +1,69 @@
+<LanguageData>
+  <RS4_Title>Personal loadouts</RS4_Title>
+  <RS4_Short>Loadouts</RS4_Short>
+  <RS4_Free>Unassigned</RS4_Free>
+  <RS4_Eject>Eject item</RS4_Eject>
+  <RS4_EjectTip>Place one item nearby without releasing ownership.</RS4_EjectTip>
+  <RS4_Unsaved>Save worn gear or add an item</RS4_Unsaved>
+  <RS4_NoStore>Build and link a wardrobe or combat locker</RS4_NoStore>
+  <RS4_Missing>Missing · </RS4_Missing>
+  <RS4_Full>Not enough space. Eject some items first.</RS4_Full>
+  <RS4_Heavy>Over capacity by </RS4_Heavy>
+  <RS4_Cannot>Check draft, safety, injuries, sleep and orders</RS4_Cannot>
+  <RS4_Occupied>Station reserved</RS4_Occupied>
+  <RS4_Interrupted>Interrupted. Check inventory and locker before retrying.</RS4_Interrupted>
+  <RS4_Unbind>Unlink, leaving items in the locker</RS4_Unbind>
+  <RS4_Store>Locker</RS4_Store>
+  <RS4_Self>Carried</RS4_Self>
+  <RS4_None>No available items</RS4_None>
+  <RS4_Day>Daily</RS4_Day>
+  <RS4_Battle>Combat</RS4_Battle>
+  <RS4_Active>Active</RS4_Active>
+  <RS4_Capture>Save worn gear</RS4_Capture>
+  <RS4_Add>Add</RS4_Add>
+  <RS4_Reset>Reset</RS4_Reset>
+  <RS4_Keep>Keep compatible unlisted gear</RS4_Keep>
+  <RS4_Blank>Empty set</RS4_Blank>
+  <RS4_Primary>Primary</RS4_Primary>
+  <RS4_SetMain>Set main</RS4_SetMain>
+  <RS4_AtDesk>At locker</RS4_AtDesk>
+  <RS4_Ready>Ready</RS4_Ready>
+  <RS4_Bind>Link locker</RS4_Bind>
+  <RS4_Locate>Locate</RS4_Locate>
+  <RS4_Auto>Return after 15 s safe and undrafted</RS4_Auto>
+  <RS4_Busy>Changing</RS4_Busy>
+  <RS4_Pending>Return pending</RS4_Pending>
+  <RS4_Manual>Managed</RS4_Manual>
+  <RS4_Vanilla>Vanilla apparel</RS4_Vanilla>
+  <RS4_Release>Restore vanilla</RS4_Release>
+  <RS4_Daily>Daily / return</RS4_Daily>
+  <RS4_Mobilize>Ready and draft</RS4_Mobilize>
+  <RS4_Standby>Gear up</RS4_Standby>
+  <RS4_Cancel>Cancel change</RS4_Cancel>
+  <RS4_Emergency>Draft now</RS4_Emergency>
+  <RS4_Layer>Layers</RS4_Layer>
+  <RS4_Carry>Collection exceeds current capacity. Equip a pack or stage a smaller set.</RS4_Carry>
+  <RS4_LostBox>Original locker unavailable on this map. Record kept.</RS4_LostBox>
+  <RS4_NeedLocker>Link a combat locker first</RS4_NeedLocker>
+  <RS4_NeedHome>Link a bedroom wardrobe first</RS4_NeedHome>
+  <RS4_Home>Wardrobe</RS4_Home>
+  <RS4_Field>Locker</RS4_Field>
+  <RS4_Connect>Link</RS4_Connect>
+  <RS4_DefaultSet>Daily 1</RS4_DefaultSet>
+  <RS4_New>New daily outfit</RS4_New>
+  <RS4_Rename>Rename</RS4_Rename>
+  <RS4_Delete>Delete selected outfit</RS4_Delete>
+  <RS4_DeleteTip>Delete this preset and leave physical items in place?</RS4_DeleteTip>
+  <RS4_Profiles>Presets</RS4_Profiles>
+  <RS4_Original>Original gear</RS4_Original>
+  <RS4_Forget>Discard return record</RS4_Forget>
+  <RS4_ForgetTip>Clear this return record? Gear stays in place. Change manually afterwards.</RS4_ForgetTip>
+  <RS4_OriginInfo>Restore at original locker. Presets stay intact.</RS4_OriginInfo>
+  <RS4_Restore>Restore gear</RS4_Restore>
+  <RS4_WearDay>Wear daily</RS4_WearDay>
+  <RS4_Name>Outfit name (24 characters)</RS4_Name>
+  <RS4_Save>Save</RS4_Save>
+  <RS4_NameError>Use a unique name without angle brackets</RS4_NameError>
+  <RS4_Stow>The current weapon is locked</RS4_Stow>
+  <RS4_RouteOther>Eject this item from the other cabinet first</RS4_RouteOther>
+</LanguageData>

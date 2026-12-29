@@ -1,0 +1,20 @@
+<LanguageData>
+  <RSC4_Title>对练与专精</RSC4_Title>
+  <RSC4_Help>两人到位后开始一小时对练。格斗至少 8 级的教官可为低于自己等级的学员增加 10% 格斗经验。观众只获得娱乐。</RSC4_Help>
+  <RSC4_Distinct>请选择两名学员。同一人不能兼任多个位置。</RSC4_Distinct>
+  <RSC4_Rank>教官的格斗等级至少需要 8 级。</RSC4_Rank>
+  <RSC4_Seat>请选择十格内可见场地的观战长凳，并确认教官和观众有空。</RSC4_Seat>
+  <RSC4_Melee>格斗</RSC4_Melee>
+  <RSC4_Aim>射击</RSC4_Aim>
+  <RSC4_Base>尚无战斗专精</RSC4_Base>
+  <RSC4_NativeFail>请检查双方武器、冷却、路径和原版对练点。RS 未额外发放经验。</RSC4_NativeFail>
+  <RSC4_None>不安排</RSC4_None>
+  <RSC4_Empty>请建造或连接训练场地</RSC4_Empty>
+  <RSC4_First>学员甲</RSC4_First>
+  <RSC4_Second>学员乙</RSC4_Second>
+  <RSC4_Coach>教官</RSC4_Coach>
+  <RSC4_Watch>观众</RSC4_Watch>
+  <RSC4_Native>近战动画对练</RSC4_Native>
+  <RSC4_NoAM>软垫和持械场使用无伤模拟训练。建造近战动画的对练点后可发起原模组对练。安装专精模组后在角色页选择专精。</RSC4_NoAM>
+  <RSC4_AM>近战动画对练只使用两名学员及原模组对练点，观战和收益由原模组处理。每日排班使用 RS 模拟对练。</RSC4_AM>
+</LanguageData>

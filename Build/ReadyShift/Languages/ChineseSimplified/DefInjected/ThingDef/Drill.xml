@@ -1,0 +1,18 @@
+<LanguageData>
+  <RS_Lane.label>射手位</RS_Lane.label>
+  <RS_Lane.description>朝向正前方 3 至 12 格的靶心，靶后紧贴挡弹板。需要射击器材台。保持射道畅通。</RS_Lane.description>
+  <RS_Target.label>固定靶台</RS_Target.label>
+  <RS_Target.description>与射手位直线对齐，正后方紧贴挡弹板。受损时停训。</RS_Target.description>
+  <RS_Rail.label>移动靶轨道</RS_Rail.label>
+  <RS_Rail.description>轨道横向放置，中央对准射手位。训练时指示灯模拟靶心移动。</RS_Rail.description>
+  <RS_Stop.label>挡弹板</RS_Stop.label>
+  <RS_Stop.description>紧贴靶心正后方放置。受损时停训。</RS_Stop.description>
+  <RS_Dummy.label>格斗假人</RS_Dummy.label>
+  <RS_Dummy.description>正面预留一格。需要格斗器材台，单人训练不攻击真人。</RS_Dummy.description>
+  <RS_Weights.label>负重训练架</RS_Weights.label>
+  <RS_Weights.description>正面留出操作位。独立进行负重训练，无需领用器材。</RS_Weights.description>
+  <RS_RangeKit.label>射击器材台</RS_RangeKit.label>
+  <RS_RangeKit.description>单人借还模拟枪和护目镜，正面留空。不消耗实弹或个人装备。</RS_RangeKit.description>
+  <RS_SparKit.label>格斗器材台</RS_SparKit.label>
+  <RS_SparKit.description>单人借还训练棍和护具，正面留空。不会领取实战武器。</RS_SparKit.description>
+</LanguageData>

@@ -1,0 +1,116 @@
+<Defs>
+  <JobDef>
+    <defName>RS_Mend</defName><driverClass>ReadyShift.JobDriver_Service</driverClass>
+    <reportString>repairing TargetB at TargetA.</reportString><suspendable>false</suspendable>
+    <playerInterruptible>true</playerInterruptible><casualInterruptible>false</casualInterruptible>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+  </JobDef>
+  <JobDef>
+    <defName>RS_Oil</defName><driverClass>ReadyShift.JobDriver_Service</driverClass>
+    <reportString>servicing TargetB at TargetA.</reportString><suspendable>false</suspendable>
+    <playerInterruptible>true</playerInterruptible><casualInterruptible>false</casualInterruptible>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+  </JobDef>
+  <JobDef>
+    <defName>RS_Fitting</defName><driverClass>ReadyShift.JobDriver_Fitting</driverClass>
+    <reportString>assisting TargetA with TargetB.</reportString><suspendable>false</suspendable>
+    <playerInterruptible>true</playerInterruptible><casualInterruptible>false</casualInterruptible>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+  </JobDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RS_GunBench</defName><label>ranged weapon service bench</label>
+    <description>Bows and firearms. Link to the command table. Leave the front accessible.</description>
+    <thingClass>ReadyShift.ServiceBench</thingClass>
+    <rotatable>true</rotatable><defaultPlacingRot>North</defaultPlacingRot>
+    <size>(2,1)</size><hasInteractionCell>true</hasInteractionCell><interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <drawerType>RealtimeOnly</drawerType>
+    <graphicData><texPath>ReadyShift/C5/GunBench</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>(2,1)</drawSize></graphicData>
+    <uiIconPath>ReadyShift/C5/GunBenchIcon</uiIconPath>
+    <statBases><MaxHitPoints>180</MaxHitPoints><WorkToBuild>4500</WorkToBuild><Mass>32</Mass></statBases>
+    <costList><Steel>75</Steel><ComponentIndustrial>2</ComponentIndustrial></costList>
+    <designationCategory>Misc</designationCategory><passability>Impassable</passability>
+    <researchPrerequisites><li>MultiAnalyzer</li></researchPrerequisites>
+    <building><isEdifice>true</isEdifice></building>
+    <comps><li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>120</basePowerConsumption><shortCircuitInRain>true</shortCircuitInRain></li><li Class="CompProperties_Flickable"/><li Class="CompProperties_Breakdownable"/></comps>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RS_MeleeBench</defName><label>melee service bench</label>
+    <description>Melee weapons. Link to the command table. Leave the front accessible.</description>
+    <thingClass>ReadyShift.ServiceBench</thingClass>
+    <rotatable>true</rotatable><defaultPlacingRot>North</defaultPlacingRot>
+    <size>(2,1)</size><hasInteractionCell>true</hasInteractionCell><interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <drawerType>RealtimeOnly</drawerType>
+    <graphicData><texPath>ReadyShift/C5/MeleeBench</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>(2,1)</drawSize></graphicData>
+    <uiIconPath>ReadyShift/C5/MeleeBenchIcon</uiIconPath>
+    <statBases><MaxHitPoints>180</MaxHitPoints><WorkToBuild>4500</WorkToBuild><Mass>32</Mass></statBases>
+    <costList><Steel>75</Steel><ComponentIndustrial>2</ComponentIndustrial></costList>
+    <designationCategory>Misc</designationCategory><passability>Impassable</passability>
+    <researchPrerequisites><li>MultiAnalyzer</li></researchPrerequisites>
+    <building><isEdifice>true</isEdifice></building>
+    <comps><li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>120</basePowerConsumption><shortCircuitInRain>true</shortCircuitInRain></li><li Class="CompProperties_Flickable"/><li Class="CompProperties_Breakdownable"/></comps>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RS_Repair</defName><label>armor service bench</label>
+    <description>Clothing and armor. Link to the command table. Leave the front accessible.</description>
+    <thingClass>ReadyShift.ServiceBench</thingClass>
+    <rotatable>true</rotatable><defaultPlacingRot>North</defaultPlacingRot>
+    <size>(2,2)</size><hasInteractionCell>true</hasInteractionCell><interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <drawerType>RealtimeOnly</drawerType>
+    <graphicData><texPath>ReadyShift/C5/Repair</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>(2,2)</drawSize></graphicData>
+    <uiIconPath>ReadyShift/C5/RepairIcon</uiIconPath>
+    <statBases><MaxHitPoints>180</MaxHitPoints><WorkToBuild>4500</WorkToBuild><Mass>32</Mass></statBases>
+    <costList><Steel>75</Steel><ComponentIndustrial>2</ComponentIndustrial></costList>
+    <designationCategory>Misc</designationCategory><passability>Impassable</passability>
+    <researchPrerequisites><li>MultiAnalyzer</li></researchPrerequisites>
+    <building><isEdifice>true</isEdifice></building>
+    <comps><li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>120</basePowerConsumption><shortCircuitInRain>true</shortCircuitInRain></li><li Class="CompProperties_Flickable"/><li Class="CompProperties_Breakdownable"/></comps>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RS_TacticalBench</defName><label>tactical equipment bench</label>
+    <description>Packs and reloadable apparel. Does not recharge equipment. Link to the command table. Leave the front accessible.</description>
+    <thingClass>ReadyShift.ServiceBench</thingClass>
+    <rotatable>true</rotatable><defaultPlacingRot>North</defaultPlacingRot>
+    <size>(2,1)</size><hasInteractionCell>true</hasInteractionCell><interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <drawerType>RealtimeOnly</drawerType>
+    <graphicData><texPath>ReadyShift/C5/TacticalBench</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>(2,1)</drawSize></graphicData>
+    <uiIconPath>ReadyShift/C5/TacticalBenchIcon</uiIconPath>
+    <statBases><MaxHitPoints>180</MaxHitPoints><WorkToBuild>4500</WorkToBuild><Mass>32</Mass></statBases>
+    <costList><Steel>75</Steel><ComponentIndustrial>2</ComponentIndustrial></costList>
+    <designationCategory>Misc</designationCategory><passability>Impassable</passability>
+    <researchPrerequisites><li>MultiAnalyzer</li></researchPrerequisites>
+    <building><isEdifice>true</isEdifice></building>
+    <comps><li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>120</basePowerConsumption><shortCircuitInRain>true</shortCircuitInRain></li><li Class="CompProperties_Flickable"/><li Class="CompProperties_Breakdownable"/></comps>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RS_ThrowBench</defName><label>throwing weapon bench</label>
+    <description>Reusable grenade weapons only. Does not replenish ammunition. Link to the command table. Leave the front accessible.</description>
+    <thingClass>ReadyShift.ServiceBench</thingClass>
+    <rotatable>true</rotatable><defaultPlacingRot>North</defaultPlacingRot>
+    <size>(2,1)</size><hasInteractionCell>true</hasInteractionCell><interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <drawerType>RealtimeOnly</drawerType>
+    <graphicData><texPath>ReadyShift/C5/ThrowBench</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>(2,1)</drawSize></graphicData>
+    <uiIconPath>ReadyShift/C5/ThrowBenchIcon</uiIconPath>
+    <statBases><MaxHitPoints>180</MaxHitPoints><WorkToBuild>4500</WorkToBuild><Mass>32</Mass></statBases>
+    <costList><Steel>75</Steel><ComponentIndustrial>2</ComponentIndustrial></costList>
+    <designationCategory>Misc</designationCategory><passability>Impassable</passability>
+    <researchPrerequisites><li>MultiAnalyzer</li></researchPrerequisites>
+    <building><isEdifice>true</isEdifice></building>
+    <comps><li Class="CompProperties_Power"><compClass>CompPowerTrader</compClass><basePowerConsumption>120</basePowerConsumption><shortCircuitInRain>true</shortCircuitInRain></li><li Class="CompProperties_Flickable"/><li Class="CompProperties_Breakdownable"/></comps>
+  </ThingDef>
+  <ThingDef ParentName="ShelfBase">
+    <defName>RS_Return</defName><label>repair staging rack</label>
+    <description>Two positions for equipment awaiting service and retrieval. Link to the command table. Leave the front accessible.</description>
+    <thingClass>ReadyShift.ReturnRack</thingClass>
+    <rotatable>true</rotatable><defaultPlacingRot>North</defaultPlacingRot>
+    <size>(2,1)</size><hasInteractionCell>true</hasInteractionCell><interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <drawerType>RealtimeOnly</drawerType>
+    <graphicData><texPath>ReadyShift/C5/Return</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>(2,1)</drawSize></graphicData>
+    <uiIconPath>ReadyShift/C5/ReturnIcon</uiIconPath>
+    <statBases><MaxHitPoints>180</MaxHitPoints><WorkToBuild>4500</WorkToBuild><Mass>32</Mass></statBases>
+    <costStuffCount>45</costStuffCount>
+    <building><maxItemsInCell>1</maxItemsInCell><storageGroupTag>RS_Return</storageGroupTag>
+      <fixedStorageSettings><filter><disallowNotEverStorable>true</disallowNotEverStorable><categories><li>Weapons</li><li>Apparel</li></categories></filter></fixedStorageSettings>
+      <defaultStorageSettings><priority>Low</priority><filter><disallowNotEverStorable>true</disallowNotEverStorable><categories><li>Weapons</li><li>Apparel</li></categories></filter></defaultStorageSettings>
+    </building>
+  </ThingDef>
+</Defs>

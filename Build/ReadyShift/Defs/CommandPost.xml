@@ -1,0 +1,38 @@
+<Defs>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RS_CommandPost</defName>
+    <label>holographic command table</label>
+    <description>Manage personal loadouts and linked facilities on this map. Backup tables share records. Leave the console side accessible. Personal loadouts work without power.</description>
+    <thingClass>ReadyShift.CommandPost</thingClass>
+    <designationCategory>Misc</designationCategory>
+    <researchPrerequisites><li>MultiAnalyzer</li></researchPrerequisites>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+    <size>(5,5)</size>
+    <rotatable>true</rotatable>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-3)</interactionCellOffset>
+    <passability>Impassable</passability>
+    <fillPercent>0.5</fillPercent>
+    <altitudeLayer>Building</altitudeLayer>
+    <drawerType>RealtimeOnly</drawerType>
+    <tickerType>Normal</tickerType>
+    <graphicData>
+      <texPath>ReadyShift/C1/Table</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(5,5)</drawSize>
+    </graphicData>
+    <uiIconPath>ReadyShift/C1/TableIcon</uiIconPath>
+    <statBases><MaxHitPoints>480</MaxHitPoints><WorkToBuild>24000</WorkToBuild><Flammability>0.35</Flammability></statBases>
+    <costList><Steel>250</Steel><Plasteel>40</Plasteel><ComponentIndustrial>8</ComponentIndustrial></costList>
+    <building><isEdifice>true</isEdifice></building>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>500</basePowerConsumption>
+        <shortCircuitInRain>true</shortCircuitInRain>
+      </li>
+      <li Class="CompProperties_Flickable"/>
+      <li Class="CompProperties_Breakdownable"/>
+    </comps>
+  </ThingDef>
+</Defs>

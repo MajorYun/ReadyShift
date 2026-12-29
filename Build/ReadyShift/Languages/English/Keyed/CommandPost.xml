@@ -1,0 +1,40 @@
+<LanguageData>
+  <RSC1_Overview>Readiness</RSC1_Overview>
+  <RSC1_OverviewTip>Review local colonists, loadouts and obstacles. Locate colonists, open loadouts or assign an operator.</RSC1_OverviewTip>
+  <RSC1_Link>Facilities</RSC1_Link>
+  <RSC1_LinkTip>Register personal lockers, storage and worktables here or on the map. Backup tables share this registry.</RSC1_LinkTip>
+  <RSC1_Operator>Console</RSC1_Operator>
+  <RSC1_Nobody>Unassigned</RSC1_Nobody>
+  <RSC1_Present>At station</RSC1_Present>
+  <RSC1_Away>Away</RSC1_Away>
+  <RSC1_Online>Online</RSC1_Online>
+  <RSC1_Broken>Breakdown</RSC1_Broken>
+  <RSC1_Offline>Off or unpowered</RSC1_Offline>
+  <RSC1_Links>Registered</RSC1_Links>
+  <RSC1_Blocked>Station or route blocked</RSC1_Blocked>
+  <RSC1_Forbidden>Forbidden</RSC1_Forbidden>
+  <RSC1_Linked>Linked</RSC1_Linked>
+  <RSC1_Unlinked>Unlinked</RSC1_Unlinked>
+  <RSC1_Down>Downed</RSC1_Down>
+  <RSC1_Mental>Mental state</RSC1_Mental>
+  <RSC1_Medical>Needs tending</RSC1_Medical>
+  <RSC1_Drafted>Drafted</RSC1_Drafted>
+  <RSC1_Changing>Changing</RSC1_Changing>
+  <RSC1_Rest>Resting or unavailable</RSC1_Rest>
+  <RSC1_Danger>Nearby threat or recent injury</RSC1_Danger>
+  <RSC1_Ready>Ready</RSC1_Ready>
+  <RSC1_Busy>Busy</RSC1_Busy>
+  <RSC1_Check>Review</RSC1_Check>
+  <RSC1_Clear>Clear assignment</RSC1_Clear>
+  <RSC1_Assign>Assign operator</RSC1_Assign>
+  <RSC1_Filter>Issues only</RSC1_Filter>
+  <RSC1_Target>Pick on map</RSC1_Target>
+  <RSC1_Refresh>Refresh</RSC1_Refresh>
+  <RSC1_NoIssues>No issues found.</RSC1_NoIssues>
+  <RSC1_NoBuildings>Build a personal locker, shelf or worktable to register it here.</RSC1_NoBuildings>
+  <RSC1_NoPawns>No colonists on this map.</RSC1_NoPawns>
+  <RSC1_Remove>Unlink</RSC1_Remove>
+  <RSC1_Add>Link</RSC1_Add>
+  <RSC1_HintLink>Links register facilities only. Routes start at the console. Locker ownership stays unchanged.</RSC1_HintLink>
+  <RSC1_HintReady>Readiness checks the combat loadout. Operator assignments do not schedule work yet.</RSC1_HintReady>
+</LanguageData>

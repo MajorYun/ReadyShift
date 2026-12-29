@@ -1,0 +1,8 @@
+<LanguageData>
+  <RS_Mat.label>徒手格斗软垫</RS_Mat.label>
+  <RS_Mat.description>两名学员相向练习步法，不会进行真实攻击。请留空两个站位。</RS_Mat.description>
+  <RS_Court.label>持械对练场</RS_Court.label>
+  <RS_Court.description>双人训练棍模拟对练，需格斗器材台。不使用实战武器。两人到位后才开始计时。</RS_Court.description>
+  <RS_Seats.label>观战长凳</RS_Seats.label>
+  <RS_Seats.description>教官和观众各一席。放在场地十格内并保持视线畅通。观众只获得娱乐。</RS_Seats.description>
+</LanguageData>

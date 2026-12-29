@@ -1,0 +1,103 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <ReadyShift_Claimed>该物品已被指定或需要先拆分堆叠</ReadyShift_Claimed>
+  <ReadyShift_Ranged>远程</ReadyShift_Ranged>
+  <ReadyShift_Melee>近战</ReadyShift_Melee>
+  <ReadyShift_NoPath>当前无法到达</ReadyShift_NoPath>
+  <ReadyShift_Title>个人战备</ReadyShift_Title>
+  <ReadyShift_Description>指定远近武器、筛选装备或锁定主手</ReadyShift_Description>
+  <ReadyShift_NormalWear>普通穿戴</ReadyShift_NormalWear>
+  <ReadyShift_Taken>已归属其他殖民者</ReadyShift_Taken>
+  <ReadyShift_UnlockFirst>请先解除主手锁定</ReadyShift_UnlockFirst>
+  <ReadyShift_ForceEquip>强制装备并锁定</ReadyShift_ForceEquip>
+  <ReadyShift_LockHint>装备后请在个人战备中锁定主手</ReadyShift_LockHint>
+  <ReadyShift_ClaimGun>指定为远程武器</ReadyShift_ClaimGun>
+  <ReadyShift_ClaimBlade>指定为近战武器</ReadyShift_ClaimBlade>
+  <ReadyShift_Conflict>与强制或锁定服装冲突</ReadyShift_Conflict>
+  <ReadyShift_Primary>主手</ReadyShift_Primary>
+  <ReadyShift_Carried>随身</ReadyShift_Carried>
+  <ReadyShift_Floor>地面</ReadyShift_Floor>
+  <ReadyShift_Gun>远程武器</ReadyShift_Gun>
+  <ReadyShift_Blade>近战武器</ReadyShift_Blade>
+  <ReadyShift_ExactSuffix>·   指定实物</ReadyShift_ExactSuffix>
+  <ReadyShift_FilterSuffix>·   按类型</ReadyShift_FilterSuffix>
+  <ReadyShift_Unset>尚未指定</ReadyShift_Unset>
+  <ReadyShift_Missing>本地图未找到</ReadyShift_Missing>
+  <ReadyShift_Clear>清除</ReadyShift_Clear>
+  <ReadyShift_Help>指定实物只认这一件。按类型指定后，可设置最低品质、耐久和材质。</ReadyShift_Help>
+  <ReadyShift_Quality>品质</ReadyShift_Quality>
+  <ReadyShift_Any>不限</ReadyShift_Any>
+  <ReadyShift_Above>以上</ReadyShift_Above>
+  <ReadyShift_Durability>耐久</ReadyShift_Durability>
+  <ReadyShift_PercentAbove>% 以上</ReadyShift_PercentAbove>
+  <ReadyShift_Stuff>材质</ReadyShift_Stuff>
+  <ReadyShift_Heading>战备时刻   /</ReadyShift_Heading>
+  <ReadyShift_Current>当前主手</ReadyShift_Current>
+  <ReadyShift_Empty>空手</ReadyShift_Empty>
+  <ReadyShift_Locked>·  已锁定</ReadyShift_Locked>
+  <ReadyShift_Detached>·  锁定物品已离手</ReadyShift_Detached>
+  <ReadyShift_Unlock>解除主手锁定</ReadyShift_Unlock>
+  <ReadyShift_Lock>锁定当前主手</ReadyShift_Lock>
+  <ReadyShift_Search>搜索</ReadyShift_Search>
+  <ReadyShift_Refresh>刷新</ReadyShift_Refresh>
+  <ReadyShift_NoResult>未找到符合条件的武器</ReadyShift_NoResult>
+  <ReadyShift_Exact>指定实物</ReadyShift_Exact>
+  <ReadyShift_ByType>按类型</ReadyShift_ByType>
+  <ReadyShift_Footer>A3  ·  背具增益仅在穿戴时生效。</ReadyShift_Footer>
+  <ReadyShift_OptWear>右键显示普通穿戴</ReadyShift_OptWear>
+  <ReadyShift_OptAssign>右键显示武器指定与强制装备</ReadyShift_OptAssign>
+  <ReadyShift_OptGround>个人战备中列出地面武器</ReadyShift_OptGround>
+  <ReadyShift_ModeOff>沿用原设置</ReadyShift_ModeOff>
+  <ReadyShift_ModeManual>手动模式</ReadyShift_ModeManual>
+  <ReadyShift_ModeAdaptive>智能切换</ReadyShift_ModeAdaptive>
+  <ReadyShift_ModeRanged>远程优先</ReadyShift_ModeRanged>
+  <ReadyShift_ModeMelee>近战优先</ReadyShift_ModeMelee>
+  <ReadyShift_ManualHelp>手动选择武器，征召时暂停自动换枪</ReadyShift_ManualHelp>
+  <ReadyShift_OffHelp>保留原版和其他模组的切换规则</ReadyShift_OffHelp>
+  <ReadyShift_Standby>未征召 · 近战 / 远程距离</ReadyShift_Standby>
+  <ReadyShift_Active>待命时生效 · 近战 / 远程距离</ReadyShift_Active>
+  <ReadyShift_HoldFire>停火中 · 暂停切换</ReadyShift_HoldFire>
+  <ReadyShift_Draft>紧急征召</ReadyShift_Draft>
+  <ReadyShift_NoDraft>当前无法征召</ReadyShift_NoDraft>
+  <ReadyShift_Error>切换异常，重新选择模式再试</ReadyShift_Error>
+  <ReadyShift_Near>智能模式 · 近战准备距离（格）</ReadyShift_Near>
+  <ReadyShift_Far>智能模式 · 恢复远程距离（格）</ReadyShift_Far>
+  <ReadyShift_Cooldown>普通切换冷却（游戏秒）</ReadyShift_Cooldown>
+  <ReadyShift_PackSlot>负重背具</ReadyShift_PackSlot>
+  <ReadyShift_NotWorn>未穿戴背具</ReadyShift_NotWorn>
+  <ReadyShift_Worn>已穿戴</ReadyShift_Worn>
+  <ReadyShift_Select>点击选择</ReadyShift_Select>
+  <ReadyShift_Net>净增</ReadyShift_Net>
+  <ReadyShift_Legacy>沿用原装备效果</ReadyShift_Legacy>
+  <ReadyShift_Weight>负重</ReadyShift_Weight>
+  <ReadyShift_Left>剩余</ReadyShift_Left>
+  <ReadyShift_Over>超重</ReadyShift_Over>
+  <ReadyShift_Packs>背具</ReadyShift_Packs>
+  <ReadyShift_Atlas>制造图鉴</ReadyShift_Atlas>
+  <ReadyShift_LockUnavailable>主手为空或这件武器已被占用。</ReadyShift_LockUnavailable>
+  <ReadyShift_Mass>自重</ReadyShift_Mass>
+  <ReadyShift_Research>研究</ReadyShift_Research>
+  <ReadyShift_Bench>工位</ReadyShift_Bench>
+  <ReadyShift_Craft>手工</ReadyShift_Craft>
+  <ReadyShift_None>无需研究</ReadyShift_None>
+  <ReadyShift_Guide>点击装备查看信息卡。净增负重已扣除自重，并按角色体型计算。</ReadyShift_Guide>
+  <ReadyShift_Day>日常</ReadyShift_Day>
+  <ReadyShift_Battle>战斗</ReadyShift_Battle>
+  <ReadyShift_Reserved>指定日常或战斗背具只保留归属。点击普通穿戴可立即下令换装。</ReadyShift_Reserved>
+  <ReadyShift_NoPack>尚无可用背具。可在制造图鉴中查看配方，或把已有的背具放到地图上。</ReadyShift_NoPack>
+  <ReadyShift_Free>未指定</ReadyShift_Free>
+  <ReadyShift_AssignPack>指定用途</ReadyShift_AssignPack>
+  <ReadyShift_WearNow>普通穿戴</ReadyShift_WearNow>
+  <ReadyShift_Locate>定位角色</ReadyShift_Locate>
+  <ReadyShift_Both>日常与战斗共用</ReadyShift_Both>
+  <ReadyShift_CantWear>暂时不能穿戴，请检查身体部位、穿戴限制和路径。</ReadyShift_CantWear>
+  <ReadyShift_RemovePack>卸下背具</ReadyShift_RemovePack>
+  <ReadyShift_Protected>背具已强制穿戴、锁定或不可丢弃。</ReadyShift_Protected>
+  <ReadyShift_LegacyRemove>请从原装备栏管理其他模组的背具。</ReadyShift_LegacyRemove>
+  <ReadyShift_TooHeavy>请先减轻负重，至少卸下</ReadyShift_TooHeavy>
+  <ReadyShift_Tab>战备</ReadyShift_Tab>
+  <ReadyShift_WeaponSection>武器</ReadyShift_WeaponSection>
+  <ReadyShift_CombatSection>战斗方式</ReadyShift_CombatSection>
+  <ReadyShift_Absent>未携带</ReadyShift_Absent>
+  <ReadyShift_Choose>选择</ReadyShift_Choose>
+</LanguageData>

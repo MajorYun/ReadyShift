@@ -1,0 +1,43 @@
+<LanguageData>
+  <RSC5_Service>维修保养</RSC5_Service>
+  <RSC5_Help>请先连接维保台、生产工位和储物设施。耐久低于 65% 自动列入报修清单。选中实物后确认工单。</RSC5_Help>
+  <RSC5_All>全部装备</RSC5_All>
+  <RSC5_Report>自动报修</RSC5_Report>
+  <RSC5_Work>处理中</RSC5_Work>
+  <RSC5_Ready>待领取</RSC5_Ready>
+  <RSC5_Due>保养到期</RSC5_Due>
+  <RSC5_Search>搜索</RSC5_Search>
+  <RSC5_Skill>手工</RSC5_Skill>
+  <RSC5_Mend>耐久修复</RSC5_Mend>
+  <RSC5_Oil>预防保养</RSC5_Oil>
+  <RSC5_Worker>受理人</RSC5_Worker>
+  <RSC5_Choose>选择人员</RSC5_Choose>
+  <RSC5_Parts>用料</RSC5_Parts>
+  <RSC5_Time>工时</RSC5_Time>
+  <RSC5_MendTip>先到对应生产工位加工，再回维保台装配，目标耐久 90%。品质、充能和绑定保持不变。</RSC5_MendTip>
+  <RSC5_OilTip>需耐久至少 85%。持续 48 小时。瞄准时间或近战冷却降低 3%，穿戴护甲的防护相对提高 2%。重复保养刷新期限。</RSC5_OilTip>
+  <RSC5_Spare>为持有人预约备用武器</RSC5_Spare>
+  <RSC5_Reserved>已预约备用武器，出战整备时按军械库借用流程领取。</RSC5_Reserved>
+  <RSC5_NoSpare>没有可用的同类备用武器。维保时原装备仍由本人持有。</RSC5_NoSpare>
+  <RSC5_Safe>请核对用料和受理人。穿戴者带原装备到场，库存装备完成后送回原位。</RSC5_Safe>
+  <RSC5_Start>确认工单</RSC5_Start>
+  <RSC5_Cancel>中止工单</RSC5_Cancel>
+  <RSC5_Empty>没有符合条件的装备。请检查筛选和已连接的储物设施。</RSC5_Empty>
+  <RSC5_Invalid>装备已移动或不可用</RSC5_Invalid>
+  <RSC5_Low>保养要求耐久至少 85%。</RSC5_Low>
+  <RSC5_Full>已达到维修目标。</RSC5_Full>
+  <RSC5_Unknown>无法从配方识别主材，已跳过维保。</RSC5_Unknown>
+  <RSC5_Busy>工匠或持有人暂不可用。请检查手工能力、安全情况和其他命令。</RSC5_Busy>
+  <RSC5_Conflict>该实物已有维修任务，请等待完成。</RSC5_Conflict>
+  <RSC5_NeedBench>请连接并确保下列工位可用</RSC5_NeedBench>
+  <RSC5_Space>请检查路径、可用负重或持有人的到场位置。</RSC5_Space>
+  <RSC5_Short>仓库内没有数量足够、可达且未被预约的单堆材料。</RSC5_Short>
+  <RSC5_Tailor>缝纫台</RSC5_Tailor>
+  <RSC5_Smith>锻造台</RSC5_Smith>
+  <RSC5_TableMachining>机械加工台</RSC5_TableMachining>
+  <RSC5_FabricationBench>精密制作台</RSC5_FabricationBench>
+  <RSC5_Dropped>原位不可用或工单中断，装备已放在附近。</RSC5_Dropped>
+  <RSC5_Held>附近没有放置空间，装备保留在工匠物品栏中。</RSC5_Held>
+  <RSC5_Buff>保养剩余</RSC5_Buff>
+  <RSC5_NotBuff>当前无保养效果</RSC5_NotBuff>
+</LanguageData>

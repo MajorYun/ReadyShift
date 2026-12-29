@@ -1,0 +1,78 @@
+<LanguageData>
+  <RSC6_Command>Squad command</RSC6_Command>
+  <RSC6_Alpha>Alpha · Assault</RSC6_Alpha>
+  <RSC6_Bravo>Bravo · Heavy</RSC6_Bravo>
+  <RSC6_Charlie>Charlie · Fire</RSC6_Charlie>
+  <RSC6_Delta>Delta · Special</RSC6_Delta>
+  <RSC6_Echo>Echo · Medical</RSC6_Echo>
+  <RSC6_None>Unassigned</RSC6_None>
+  <RSC6_Assault>Assault</RSC6_Assault>
+  <RSC6_Guard>Shield bearer</RSC6_Guard>
+  <RSC6_Saber>Swordsman</RSC6_Saber>
+  <RSC6_Marksman>Marksman</RSC6_Marksman>
+  <RSC6_Grenadier>Grenadier</RSC6_Grenadier>
+  <RSC6_Medic>Medic</RSC6_Medic>
+  <RSC6_Worker>Worker</RSC6_Worker>
+  <RSC6_Coach>Coach</RSC6_Coach>
+  <RSC6_Full>Full command</RSC6_Full>
+  <RSC6_Orders>Orders only</RSC6_Orders>
+  <RSC6_Personal>Individual only</RSC6_Personal>
+  <RSC6_FullTip>Allow squad orders and template changes</RSC6_FullTip>
+  <RSC6_OrdersTip>Allow orders and keep personal gear plans</RSC6_OrdersTip>
+  <RSC6_PersonalTip>Skip squad orders and changes</RSC6_PersonalTip>
+  <RSC6_Off>Switching off</RSC6_Off>
+  <RSC6_Manual>Manual control</RSC6_Manual>
+  <RSC6_Adaptive>Adaptive</RSC6_Adaptive>
+  <RSC6_Ranged>Favor ranged</RSC6_Ranged>
+  <RSC6_Melee>Favor melee</RSC6_Melee>
+  <RSC6_Keep>Keep compatible gear</RSC6_Keep>
+  <RSC6_Here>On site</RSC6_Here>
+  <RSC6_Away>Away</RSC6_Away>
+  <RSC6_Transit>Travelling or unavailable</RSC6_Transit>
+  <RSC6_Mark>Select a valid rally point first.</RSC6_Mark>
+  <RSC6_Point>Rally point</RSC6_Point>
+  <RSC6_NoOrders>No eligible squad orders.</RSC6_NoOrders>
+  <RSC6_Hold>Deployment held. Resolve local readiness issues first.</RSC6_Hold>
+  <RSC6_L1>Routine</RSC6_L1>
+  <RSC6_L2>Check</RSC6_L2>
+  <RSC6_L3>Stand by</RSC6_L3>
+  <RSC6_L4>High alert</RSC6_L4>
+  <RSC6_L5>Emergency</RSC6_L5>
+  <RSC6_Hint1>Regular training and service</RSC6_Hint1>
+  <RSC6_Hint2>Check individual loadouts</RSC6_Hint2>
+  <RSC6_Hint3>Pause new scheduled training</RSC6_Hint3>
+  <RSC6_Hint4>Require local readiness before dressing</RSC6_Hint4>
+  <RSC6_Hint5>Current gear only</RSC6_Hint5>
+  <RSC6_Action0>Equip and rally</RSC6_Action0>
+  <RSC6_Action1>Emergency rally</RSC6_Action1>
+  <RSC6_Action2>Stand down and return</RSC6_Action2>
+  <RSC6_Explain0>Collect assigned gear and rally. Busy or unavailable members may be skipped.</RSC6_Explain0>
+  <RSC6_Explain1>Use current gear. This can interrupt RS maintenance and redirect this squad's orders. Player orders take priority.</RSC6_Explain1>
+  <RSC6_Explain2>End only this squad's active orders. Previously drafted pawns remain drafted. Gear returns when safe.</RSC6_Explain2>
+  <RSC6_Back>Muster overview</RSC6_Back>
+  <RSC6_People>Members</RSC6_People>
+  <RSC6_Library>Role templates</RSC6_Library>
+  <RSC6_Add>Assign member</RSC6_Add>
+  <RSC6_Remove>Remove</RSC6_Remove>
+  <RSC6_Start>Select Assign member to add a local colonist.</RSC6_Start>
+  <RSC6_Empty>No eligible colonist. Saving a role requires a member with a saved combat outfit.</RSC6_Empty>
+  <RSC6_Preview>Preview assignments</RSC6_Preview>
+  <RSC6_Policy>Select a role or permission to edit it. Only local orders are sent.</RSC6_Policy>
+  <RSC6_Capture>From member</RSC6_Capture>
+  <RSC6_CaptureTip>Templates are shared by all squads. Save a member's combat outfit first.</RSC6_CaptureTip>
+  <RSC6_NoCard>No role template</RSC6_NoCard>
+  <RSC6_Export>Copy</RSC6_Export>
+  <RSC6_Import>Import clipboard</RSC6_Import>
+  <RSC6_Copied>Template copied without item IDs.</RSC6_Copied>
+  <RSC6_Invalid>Invalid or empty RS6 template.</RSC6_Invalid>
+  <RSC6_Replace>Replace this role template? Existing assignments will stay unchanged.</RSC6_Replace>
+  <RSC6_LibraryTip>Imported missing definitions stay in brackets. Apply only after reviewing assignments.</RSC6_LibraryTip>
+  <RSC6_CheckTip>Review each member. Unavailable gear and skipped members appear in amber.</RSC6_CheckTip>
+  <RSC6_PreviewTip>Ready for assignment</RSC6_PreviewTip>
+  <RSC6_Apply>Apply valid rows</RSC6_Apply>
+  <RSC6_NoSuccess>No valid assignments.</RSC6_NoSuccess>
+  <RSC6_Confirm>Replace combat outfits and switch modes for eligible members? Public stock is reserved. Daily outfits are unchanged.</RSC6_Confirm>
+  <RSC6_Changed>Availability changed. Review the new preview.</RSC6_Changed>
+  <RSC6_Applied>Assignments updated</RSC6_Applied>
+  <RSC6_RefreshLoans>Public gear returned or released. Reapply the role or reset the combat outfit.</RSC6_RefreshLoans>
+</LanguageData>

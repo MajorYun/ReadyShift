@@ -1,0 +1,14 @@
+<LanguageData>
+  <RS_GunBench.label>枪械保养台</RS_GunBench.label>
+  <RS_GunBench.description>用于弓弩及枪械的装配和保养。请连接沙盘，正面预留操作位。</RS_GunBench.description>
+  <RS_MeleeBench.label>近战武器工作台</RS_MeleeBench.label>
+  <RS_MeleeBench.description>用于近战武器的打磨和保养。请连接沙盘，正面预留操作位。</RS_MeleeBench.description>
+  <RS_Repair.label>装备工作台</RS_Repair.label>
+  <RS_Repair.description>用于服装和护甲的修补与保养。请连接沙盘，正面预留操作位。</RS_Repair.description>
+  <RS_TacticalBench.label>战术设备工作台</RS_TacticalBench.label>
+  <RS_TacticalBench.description>用于背具与可装填的穿戴设备。不会恢复充能。请连接沙盘，正面预留操作位。</RS_TacticalBench.description>
+  <RS_ThrowBench.label>投掷物工作台</RS_ThrowBench.label>
+  <RS_ThrowBench.description>仅处理可重复使用的投掷武器。不会补充弹药。请连接沙盘，正面预留操作位。</RS_ThrowBench.description>
+  <RS_Return.label>返修架</RS_Return.label>
+  <RS_Return.description>两格存放待修或待领装备。北向显示状态牌。请连接沙盘，正面预留操作位。</RS_Return.description>
+</LanguageData>

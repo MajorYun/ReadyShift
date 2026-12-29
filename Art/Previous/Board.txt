@@ -1,0 +1,73 @@
+using System;
+using System.Collections.Generic;
+namespace ReadyShift;
+
+// The game and the local layout check consume the same drawing commands.
+public sealed class DrawOp {
+    public string kind,value,color,align,tip;
+    public float x,y,w,h;
+    public DrawOp(string kind,string value,float x,float y,float w,float h,string color,string align="",string tip=null){
+        this.kind=kind;this.value=value;this.x=x;this.y=y;this.w=w;this.h=h;this.color=color;this.align=align;this.tip=tip;
+    }
+}
+public sealed class Board {
+    public List<DrawOp> items=new();
+    public float width;
+    public Board(float width){this.width=width;}
+    public const string Ink="121E2A", Slate="203343", Light="F0EEE4", Muted="B6CBDA", Teal="64DFDA", Gold="FFBD5A", Red="FF8875";
+    public void Box(float x,float y,float w,float h,string c)=>items.Add(new DrawOp("box","",x,y,w,h,c));
+    public void Label(string text,float x,float y,float w,string c=Light,string align="",string tip=null)
+        =>items.Add(new DrawOp("text",text,x,y,w,26,c,align,tip));
+    public void Icon(string path,float x,float y,float size)=>items.Add(new DrawOp("image",path,x,y,size,size,Light));
+    public void Hit(string key,float x,float y,float w,float h,string tip=null)=>items.Add(new DrawOp("hit",key,x,y,w,h,Light,"",tip));
+    public void Button(string id,string label,float x,float y,float w,string color=Slate,string fg=Light,string tip=null){
+        Box(x,y,w,32,color);Label(label,x+4,y+3,w-8,fg,"C");Hit(id,x,y,w,32,tip);
+    }
+    public void Head(string title,string name,string mode,string draft,string info){
+        Box(0,0,width,50,Ink);Icon("UI/Armory",6,1,48);
+        Label(title,60,12,126,Gold);Label(name,190,12,width-552,Light);
+        Button("mode",mode,width-352,9,165,Slate,Teal,info);
+        if(draft!=null)Button("draft",draft,width-178,9,142,Gold,Ink);
+    }
+    public void Card(int i,int active,string title,string caption,string state,string icon,string action,string tip=null){
+        float w=(width-16)/3,x=i*(w+8);
+        string accent=i==0?Teal:i==1?Gold:"A3D99F";
+        Box(x,58,w,95,i==active?Slate:Ink);
+        Box(x,58,w,i==active?4:1,accent);
+        Icon(icon,x+8,78,57);
+        Label(title,x+74,66,w-84,accent);
+        Label(caption,x+74,94,w-84,Light,"",tip);
+        Label(state,x+74,120,w-84,Muted);
+        Hit(action,x,58,w,95,tip);
+    }
+    public void Gauge(float used,float cap,string title,string left,string status,bool locked){
+        float rail=width-455;
+        Box(0,161,width,48,Ink);
+        Label(title,12,172,210);
+        Box(222,181,rail,8,"3B5262");
+        if(used>0 && cap>0)Box(222,181,rail*Math.Min(1,used/cap),8,used>cap?Red:used>cap*.85?Gold:Teal);
+        Label(left,width-222,172,174,used>cap?Red:Muted,"R");
+        Icon(locked?"UI/Locked":"UI/Unlocked",width-41,168,34);
+        Hit("lock",width-46,161,46,48,status);
+    }
+    public void Tab(string id,string text,int index,bool active){
+        float x=index*122;
+        Button(id,text,x,218,116,active?Teal:Ink,active?Ink:Muted);
+    }
+    public void PackTile(int i,string name,string icon,string spec,string tip,bool selected){
+        float w=(width-32)/5,x=i*(w+8);
+        Box(x,260,w,148,selected?Slate:Ink);
+        if(selected)Box(x,405,w,3,Teal);
+        Icon(icon,x+(w-80)/2,266,80);
+        Label("T"+(i+1),x+9,264,34,Gold);
+        Label(name,x+3,348,w-6,Light,"C");
+        Label(spec,x+3,375,w-6,Teal,"C");
+        Hit("tile"+i,x,260,w,148,tip);
+    }
+    public void Binding(int i,string title,string name,string clear,bool assigned){
+        float w=(width-8)/2,x=i*(w+8);
+        Box(x,260,w,46,Slate);Label(title,x+10,270,70,Teal);
+        Label(name,x+86,270,w-164,Light);
+        if(assigned)Button("clear"+i,clear,x+w-70,267,64,Ink);
+    }
+}

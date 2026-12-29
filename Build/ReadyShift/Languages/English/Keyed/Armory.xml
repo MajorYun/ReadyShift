@@ -1,0 +1,103 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <ReadyShift_Claimed>Already assigned or stacked. Split stacks first.</ReadyShift_Claimed>
+  <ReadyShift_Ranged>Ranged</ReadyShift_Ranged>
+  <ReadyShift_Melee>Melee</ReadyShift_Melee>
+  <ReadyShift_NoPath>Cannot reach this item.</ReadyShift_NoPath>
+  <ReadyShift_Title>Armory</ReadyShift_Title>
+  <ReadyShift_Description>Assign weapons, filter gear or lock the current primary.</ReadyShift_Description>
+  <ReadyShift_NormalWear>Wear normally</ReadyShift_NormalWear>
+  <ReadyShift_Taken>Owned by another colonist</ReadyShift_Taken>
+  <ReadyShift_UnlockFirst>Unlock the primary first</ReadyShift_UnlockFirst>
+  <ReadyShift_ForceEquip>Equip and lock</ReadyShift_ForceEquip>
+  <ReadyShift_LockHint>Lock the primary in Armory after equipping.</ReadyShift_LockHint>
+  <ReadyShift_ClaimGun>Assign ranged</ReadyShift_ClaimGun>
+  <ReadyShift_ClaimBlade>Assign melee</ReadyShift_ClaimBlade>
+  <ReadyShift_Conflict>Conflicts with locked apparel</ReadyShift_Conflict>
+  <ReadyShift_Primary>Equipped</ReadyShift_Primary>
+  <ReadyShift_Carried>Carried</ReadyShift_Carried>
+  <ReadyShift_Floor>Ground</ReadyShift_Floor>
+  <ReadyShift_Gun>Ranged weapon</ReadyShift_Gun>
+  <ReadyShift_Blade>Melee weapon</ReadyShift_Blade>
+  <ReadyShift_ExactSuffix>·   Exact</ReadyShift_ExactSuffix>
+  <ReadyShift_FilterSuffix>·   Type</ReadyShift_FilterSuffix>
+  <ReadyShift_Unset>Unassigned</ReadyShift_Unset>
+  <ReadyShift_Missing>No match on this map</ReadyShift_Missing>
+  <ReadyShift_Clear>Clear</ReadyShift_Clear>
+  <ReadyShift_Help>Exact reserves one item. By type allows quality, durability and material filters.</ReadyShift_Help>
+  <ReadyShift_Quality>Quality</ReadyShift_Quality>
+  <ReadyShift_Any>Any</ReadyShift_Any>
+  <ReadyShift_Above>or better</ReadyShift_Above>
+  <ReadyShift_Durability>Durability</ReadyShift_Durability>
+  <ReadyShift_PercentAbove>% or more</ReadyShift_PercentAbove>
+  <ReadyShift_Stuff>Material</ReadyShift_Stuff>
+  <ReadyShift_Heading>ReadyShift   /</ReadyShift_Heading>
+  <ReadyShift_Current>Primary</ReadyShift_Current>
+  <ReadyShift_Empty>Unarmed</ReadyShift_Empty>
+  <ReadyShift_Locked>·  Locked</ReadyShift_Locked>
+  <ReadyShift_Detached>·  Locked weapon absent</ReadyShift_Detached>
+  <ReadyShift_Unlock>Unlock primary</ReadyShift_Unlock>
+  <ReadyShift_Lock>Lock primary</ReadyShift_Lock>
+  <ReadyShift_Search>Search</ReadyShift_Search>
+  <ReadyShift_Refresh>Refresh</ReadyShift_Refresh>
+  <ReadyShift_NoResult>No matching weapons</ReadyShift_NoResult>
+  <ReadyShift_Exact>Exact</ReadyShift_Exact>
+  <ReadyShift_ByType>By type</ReadyShift_ByType>
+  <ReadyShift_Footer>A3 · Carriers add capacity only while worn.</ReadyShift_Footer>
+  <ReadyShift_OptWear>Show Wear normally in the context menu</ReadyShift_OptWear>
+  <ReadyShift_OptAssign>Show assignment and equip-lock orders</ReadyShift_OptAssign>
+  <ReadyShift_OptGround>Include ground weapons in the armory</ReadyShift_OptGround>
+  <ReadyShift_ModeOff>Unmanaged</ReadyShift_ModeOff>
+  <ReadyShift_ModeManual>Manual</ReadyShift_ModeManual>
+  <ReadyShift_ModeAdaptive>Adaptive</ReadyShift_ModeAdaptive>
+  <ReadyShift_ModeRanged>Ranged first</ReadyShift_ModeRanged>
+  <ReadyShift_ModeMelee>Melee first</ReadyShift_ModeMelee>
+  <ReadyShift_ManualHelp>Manual selection during draft</ReadyShift_ManualHelp>
+  <ReadyShift_OffHelp>Keep existing switching rules</ReadyShift_OffHelp>
+  <ReadyShift_Standby>Standby · Near / far</ReadyShift_Standby>
+  <ReadyShift_Active>When stationary · Near / far</ReadyShift_Active>
+  <ReadyShift_HoldFire>Hold fire · Paused</ReadyShift_HoldFire>
+  <ReadyShift_Draft>Draft now</ReadyShift_Draft>
+  <ReadyShift_NoDraft>Cannot draft now</ReadyShift_NoDraft>
+  <ReadyShift_Error>Paused after error. Reselect mode</ReadyShift_Error>
+  <ReadyShift_Near>Adaptive · Draw melee at (cells)</ReadyShift_Near>
+  <ReadyShift_Far>Adaptive · Return to ranged at (cells)</ReadyShift_Far>
+  <ReadyShift_Cooldown>Switch cooldown (game seconds)</ReadyShift_Cooldown>
+  <ReadyShift_PackSlot>Load carrier</ReadyShift_PackSlot>
+  <ReadyShift_NotWorn>No carrier worn</ReadyShift_NotWorn>
+  <ReadyShift_Worn>Worn</ReadyShift_Worn>
+  <ReadyShift_Select>Select</ReadyShift_Select>
+  <ReadyShift_Net>Net</ReadyShift_Net>
+  <ReadyShift_Legacy>Original bonus</ReadyShift_Legacy>
+  <ReadyShift_Weight>Load</ReadyShift_Weight>
+  <ReadyShift_Left>Free</ReadyShift_Left>
+  <ReadyShift_Over>Over</ReadyShift_Over>
+  <ReadyShift_Packs>Carriers</ReadyShift_Packs>
+  <ReadyShift_Atlas>Crafting</ReadyShift_Atlas>
+  <ReadyShift_LockUnavailable>No available primary weapon.</ReadyShift_LockUnavailable>
+  <ReadyShift_Mass>Mass</ReadyShift_Mass>
+  <ReadyShift_Research>Research</ReadyShift_Research>
+  <ReadyShift_Bench>Station</ReadyShift_Bench>
+  <ReadyShift_Craft>Crafting</ReadyShift_Craft>
+  <ReadyShift_None>None</ReadyShift_None>
+  <ReadyShift_Guide>Click an item for details. Net capacity includes weight and body size.</ReadyShift_Guide>
+  <ReadyShift_Day>Daily</ReadyShift_Day>
+  <ReadyShift_Battle>Combat</ReadyShift_Battle>
+  <ReadyShift_Reserved>Assignment reserves a carrier. Wear now orders a change.</ReadyShift_Reserved>
+  <ReadyShift_NoPack>No carriers found. See Crafting for recipes or place a carrier on the map.</ReadyShift_NoPack>
+  <ReadyShift_Free>Unassigned</ReadyShift_Free>
+  <ReadyShift_AssignPack>Assign</ReadyShift_AssignPack>
+  <ReadyShift_WearNow>Wear now</ReadyShift_WearNow>
+  <ReadyShift_Locate>Locate</ReadyShift_Locate>
+  <ReadyShift_Both>Both</ReadyShift_Both>
+  <ReadyShift_CantWear>Cannot wear this. Check body parts, restrictions and path.</ReadyShift_CantWear>
+  <ReadyShift_RemovePack>Remove</ReadyShift_RemovePack>
+  <ReadyShift_Protected>This item is forced, locked or cannot be dropped.</ReadyShift_Protected>
+  <ReadyShift_LegacyRemove>Use the original gear tab for this external carrier.</ReadyShift_LegacyRemove>
+  <ReadyShift_TooHeavy>Unload first. Required reduction</ReadyShift_TooHeavy>
+  <ReadyShift_Tab>Loadout</ReadyShift_Tab>
+  <ReadyShift_WeaponSection>Weapons</ReadyShift_WeaponSection>
+  <ReadyShift_CombatSection>Combat</ReadyShift_CombatSection>
+  <ReadyShift_Absent>not carried</ReadyShift_Absent>
+  <ReadyShift_Choose>Set</ReadyShift_Choose>
+</LanguageData>

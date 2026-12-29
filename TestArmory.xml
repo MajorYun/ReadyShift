@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<kit>
+	<pawn>null</pawn>
+	<rsTraining />
+	<loadouts>
+		<day>
+			<profilePack />
+			<rsRequiredLoans />
+			<preserved />
+			<items />
+		</day>
+		<combat>
+			<profilePack />
+			<rsRequiredLoans />
+			<preserved />
+			<items />
+		</combat>
+		<rsLoans />
+		<departureGear IsNull="True" />
+		<dailyProfiles />
+		<issuedWeapons />
+		<legacySingleCabinet>False</legacySingleCabinet>
+	</loadouts>
+	<dailyPack>
+		<id>RS_TestPack1</id>
+	</dailyPack>
+	<battlePack>
+		<id>RS_TestPack2</id>
+	</battlePack>
+	<ranged>
+		<type>TestGun</type>
+		<material>Steel</material>
+		<quality>3</quality>
+		<hp>60</hp>
+	</ranged>
+	<melee>
+		<id>Thing_TestSword77</id>
+		<type>TestSword</type>
+	</melee>
+	<wearJobs>
+		<li>29</li>
+		<li>28</li>
+	</wearJobs>
+	<lockJobs>
+		<li>47</li>
+	</lockJobs>
+	<locked>otherLock</locked>
+	<combatMode>Adaptive</combatMode>
+	<nextSwitch>912</nextSwitch>
+</kit>

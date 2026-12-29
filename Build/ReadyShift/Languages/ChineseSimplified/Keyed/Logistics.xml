@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <RSC2_Muster>整备集结</RSC2_Muster>
+  <RSC2_Depot>军械库</RSC2_Depot>
+  <RSC2_MusterTip>选择人员和地图集合点，换装后集结或直接以现装出发。</RSC2_MusterTip>
+  <RSC2_DepotTip>核对已连接柜架的实物库存、预留、借出和归还记录。</RSC2_DepotTip>
+  <RSC2_Loans>借用</RSC2_Loans>
+  <RSC2_Loan>借</RSC2_Loan>
+  <RSC2_Free>可借</RSC2_Free>
+  <RSC2_Private>个人物品</RSC2_Private>
+  <RSC2_Storage>仅存放</RSC2_Storage>
+  <RSC2_Allocate>预留给…</RSC2_Allocate>
+  <RSC2_Release>解除预留</RSC2_Release>
+  <RSC2_ReleaseTip>确认清除该借用记录？不会移动或复制物品，之后需自行归库。</RSC2_ReleaseTip>
+  <RSC2_Lost>未定位</RSC2_Lost>
+  <RSC2_NoRack>原柜不在本地图</RSC2_NoRack>
+  <RSC2_Reserved>已预留</RSC2_Reserved>
+  <RSC2_Issued>已借出</RSC2_Issued>
+  <RSC2_Transit>待归库</RSC2_Transit>
+  <RSC2_BadCell>附近没有可到达的空位</RSC2_BadCell>
+  <RSC2_Occupied>人员忙碌或已有集结指令</RSC2_Occupied>
+  <RSC2_Changing>整备中</RSC2_Changing>
+  <RSC2_March>前往集合点</RSC2_March>
+  <RSC2_Arrived>已到位</RSC2_Arrived>
+  <RSC2_Interrupted>已中断</RSC2_Interrupted>
+  <RSC2_Returning>归还中</RSC2_Returning>
+  <RSC2_Cancel>撤销</RSC2_Cancel>
+  <RSC2_Choose>请选择要执行命令的人员</RSC2_Choose>
+  <RSC2_OnlyOrders>仅集结人员</RSC2_OnlyOrders>
+  <RSC2_OnlyLoans>仅借用记录</RSC2_OnlyLoans>
+  <RSC2_All>全选当前</RSC2_All>
+  <RSC2_None>清空选择</RSC2_None>
+  <RSC2_Selected>已选</RSC2_Selected>
+  <RSC2_MusterHint>选人后点下方命令，再在地图指定集合点。预计用时仅含柜前换装。</RSC2_MusterHint>
+  <RSC2_DepotHint>在公共柜架中预留装备，下次整备时领取。个人柜仅供查看。</RSC2_DepotHint>
+  <RSC2_StockHint>借用装备由本人送回原柜，柜满或道路不通时保留记录并重试。</RSC2_StockHint>
+  <RSC2_Empty>暂无符合条件的人员。</RSC2_Empty>
+  <RSC2_NoStock>没有匹配项。请先连接柜架，检查储存筛选并等待搬运。</RSC2_NoStock>
+  <RSC2_Equip>整备后集结</RSC2_Equip>
+  <RSC2_Now>现装出发</RSC2_Now>
+  <RSC2_CancelGroup>撤销所选集结</RSC2_CancelGroup>
+  <RSC2_Recall>解除征召并归还</RSC2_Recall>
+</LanguageData>

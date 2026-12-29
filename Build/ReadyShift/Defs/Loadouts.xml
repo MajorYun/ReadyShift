@@ -1,0 +1,50 @@
+<Defs>
+  <JobDef>
+    <defName>RS_Change</defName>
+    <driverClass>ReadyShift.JobDriver_Change</driverClass>
+    <reportString>changing equipment at TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+  <ThingDef Name="RS_CabinetBase" ParentName="BuildingBase" Abstract="True">
+    <thingClass>ReadyShift.PersonalStore</thingClass>
+    <category>Building</category>
+
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>0.5</fillPercent>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <statBases><MaxHitPoints>150</MaxHitPoints><WorkToBuild>900</WorkToBuild><Flammability>0.6</Flammability></statBases>
+    <building><isEdifice>true</isEdifice></building>
+  </ThingDef>
+  <ThingDef ParentName="RS_CabinetBase">
+    <defName>RS_Wardrobe</defName>
+    <designationCategory>Furniture</designationCategory>
+    <drawerType>RealtimeOnly</drawerType>
+    <uiIconPath>ReadyShift/C1/HomeIcon</uiIconPath>
+    <label>personal wardrobe</label>
+    <description>Personal storage for up to 12 items. Link a bedroom wardrobe to change between named daily outfits. Leave the front clear.</description>
+    <size>(1,1)</size>
+    <graphicData><texPath>ReadyShift/C1/WardrobeClosed</texPath><drawRotated>false</drawRotated><graphicClass>Graphic_Single</graphicClass><drawSize>(1,1)</drawSize></graphicData>
+    <costList><WoodLog>40</WoodLog></costList>
+  </ThingDef>
+  <ThingDef ParentName="RS_CabinetBase">
+    <defName>RS_Locker</defName>
+    <label>personal combat locker</label>
+    <description>Stores up to 24 items. Holds civilian gear while the owner is on duty. Leave the front clear.</description>
+    <size>(2,1)</size>
+    <graphicData><texPath>Things/Building/Furniture/Shelf</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>(3,2)</drawSize></graphicData>
+    <costList><Steel>55</Steel></costList>
+  </ThingDef>
+  <ThingDef ParentName="RS_CabinetBase">
+    <defName>RS_FieldLocker</defName>
+    <designationCategory>Furniture</designationCategory>
+    <label>personal combat locker</label>
+    <description>Stores up to 24 items. Holds civilian gear while the owner is on duty. Leave the front clear.</description>
+    <size>(1,2)</size>
+    <drawerType>RealtimeOnly</drawerType>
+    <uiIconPath>ReadyShift/C1/LockerIcon</uiIconPath>
+    <graphicData><texPath>ReadyShift/C1/LockerClosed</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>(1,2)</drawSize></graphicData>
+    <costList><Steel>55</Steel></costList>
+  </ThingDef>
+</Defs>

@@ -1,0 +1,33 @@
+<LanguageData>
+  <RSC3_Train>训练计划</RSC3_Train>
+  <RSC3_Tip>先连接射手位、格斗假人或负重训练架。每天在指定时段空闲时开练一小时。点“替换”会用上方选择覆盖对应行。</RSC3_Tip>
+  <RSC3_Now>立即训练</RSC3_Now>
+  <RSC3_Once>安排一小时单人训练。往返和领取器材的时间单独计算。</RSC3_Once>
+  <RSC3_Fault>请先修好设施、解除禁用并清空操作位。</RSC3_Fault>
+  <RSC3_Blocked>射道须畅通。请在正前方 3 至 12 格对齐完好的靶心，靶后紧贴挡弹板。</RSC3_Blocked>
+  <RSC3_Clear>可以训练</RSC3_Clear>
+  <RSC3_Unfit>不适合该课程、需要休息或周围有危险</RSC3_Unfit>
+  <RSC3_Busy>正在训练或有优先任务</RSC3_Busy>
+  <RSC3_Taken>席位已预约或无法到达</RSC3_Taken>
+  <RSC3_RangeKit>没有空闲且可达的射击器材台</RSC3_RangeKit>
+  <RSC3_SparKit>没有空闲且可达的格斗器材台</RSC3_SparKit>
+  <RSC3_Fitness>体能负重</RSC3_Fitness>
+  <RSC3_Conflict>该时段已有同一学员或同一席位的预约。</RSC3_Conflict>
+  <RSC3_Empty>需要可用的殖民者和已连接的训练席位。</RSC3_Empty>
+  <RSC3_Add>每日安排</RSC3_Add>
+  <RSC3_Rest>休息度</RSC3_Rest>
+  <RSC3_Immune>免疫形成速度</RSC3_Immune>
+  <RSC3_Hours>累计有效体能</RSC3_Hours>
+  <RSC3_Left>今日剩余</RSC3_Left>
+  <RSC3_Joy>仅娱乐</RSC3_Joy>
+  <RSC3_Lift>体能与娱乐</RSC3_Lift>
+  <RSC3_XP>基础经验 180／小时</RSC3_XP>
+  <RSC3_Plan>每日排班    /    暂停仅影响后续开课</RSC3_Plan>
+  <RSC3_Detached>未连接</RSC3_Detached>
+  <RSC3_Paused>已暂停</RSC3_Paused>
+  <RSC3_Doing>训练中</RSC3_Doing>
+  <RSC3_Resume>恢复</RSC3_Resume>
+  <RSC3_Pause>暂停</RSC3_Pause>
+  <RSC3_Swap>替换</RSC3_Swap>
+  <RSC3_Delete>移除</RSC3_Delete>
+</LanguageData>

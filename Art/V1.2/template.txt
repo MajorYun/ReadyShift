@@ -1,0 +1,47 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>RS · 战术大厅</title>
+<style>
+*{box-sizing:border-box}body{background:#10151a;color:#e4e7e8;margin:auto;max-width:1250px;font:15px/1.6 "Microsoft YaHei UI",sans-serif;padding:18px}header,.row{display:flex;justify-content:space-between;align-items:center;gap:8px}header{border-bottom:1px solid #536069;padding:10px 0;margin-bottom:16px}b{color:#efc477;letter-spacing:2px}span,small,p{color:#b3c0c6}main{display:grid;grid-template-columns:1.22fr 1fr;gap:20px}canvas{width:100%;display:block;background-color:#262d30;background-image:linear-gradient(#15191c55 1px,transparent 1px),linear-gradient(90deg,#15191c55 1px,transparent 1px);background-size:14.285714% 14.285714%}button,select{font:inherit;color:inherit;background:#34424e;border:1px solid #53636c;cursor:pointer;padding:7px 10px}button:hover,button.active{background:#465b68;border-color:#ffcd6e}nav{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:9px}nav button{padding:8px 0;font-size:14px}article{background:#202932;border:1px solid #455361;padding:16px}h2{font-weight:500;margin:10px 0}h4{border-bottom:1px solid #6f818b;padding-bottom:6px;color:#f8dda4;margin:18px 0 6px}.entry{display:flex;align-items:center;justify-content:space-between;padding:10px 6px;gap:10px}.entry:nth-child(odd){background:#ffffff09}em{font-style:normal;color:#74dede}p{font-size:14px}progress{width:100%;accent-color:#66acb6}#controls{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}#controls button{font-size:14px}#board{cursor:pointer} @media(max-width:850px){main{grid-template-columns:1fr}nav{grid-template-columns:repeat(3,1fr)}}
+</style>
+<header><b>RS　/　战术大厅</b><span>V1.2　·　交互与工位预览</span></header>
+<main><div><canvas width=1120 height=1120 id=board></canvas><nav id=nav></nav></div>
+<article><div class=row><small>全息战术沙盘　/　01</small><em id=state></em></div>
+<div id=controls><button onclick="start(0)">断电</button><button onclick="start(1)">启动</button><button onclick="start(2)">警戒</button><button onclick="dir=(dir+1)%4;page(current)">旋转 90°</button><button onclick="duty=!duty;page(current)" id=occupy></button></div>
+<div id=pane></div><h4>主控席</h4><div id=status></div><p>点沙盘边缘的操作台切换值守示意。岗位职责暂留空。页面为离线样机，使用示例数据。</p></article></main>
+<canvas id=table width=800 height=800 hidden style="display:none"></canvas><button hidden id=freeze></button>
+<script>
+__BASE__
+let dir=0,duty=true,current=0;
+const tabs=['战备总览','整备集结','训练计划','军械库','维修保养','设施连接'];
+const views=[
+['人员状态','可出动|12 / 16','整备中|2 人','医疗休整|2 人','待处理','突击组|缺少 1 件护甲','训练场|对练席已预约'],
+['第一分队','日常套装|工作服','战斗套装|轻型突击','集合点|北门内侧','整备进度','已到位|4 / 6','等待领取|军械库 02'],
+['今日排程','08:00 — 10:00|固定靶射击','14:00 — 15:00|双人对练','17:00 — 18:00|负重训练','可用设施','靶台|3 / 4','格斗平台|1 / 2'],
+['库存与归属','长枪柜 01|5 / 6','个人战备柜|12 / 16','补给箱|已连接','借用记录','短步枪|莉莉娅 · 随身','护甲|待归还'],
+['工单','军用步枪|耐久 61%','战术背具|等待材料','工位','机械加工台|空闲','缝纫台|工作中','精密制作台|未连接'],
+['基地网络','军械库|已登记','训练场|已登记','护甲维修台|路径受阻','供电','主控台|额定 500 W','备用台|未设置']];
+function page(i){current=i;$('nav').innerHTML=tabs.map((t,j)=>'<button class="'+(i===j?'active':'')+'" onclick="page('+j+')">'+t+'</button>').join('');
+$('pane').innerHTML='<h2>'+tabs[i]+'</h2>'+views[i].map(x=>x.includes('|')?'<div class=entry>'+x.split('|')[0]+'<span>'+x.split('|')[1]+'</span></div>':'<h4>'+x+'</h4>').join('')+(i<=1?'<progress max="1" value="'+(i===0?.75:.667)+'"></progress>':'');
+$('occupy').textContent=duty?'离席':'入席';$('status').innerHTML='<div class=entry>操作格 · '+['南','西','北','东'][dir]+'侧中央 <em>'+(duty?'值班员在席':'空闲')+'</em></div>'}
+page(0);
+$('board').onclick=e=>{let r=e.target.getBoundingClientRect(),x=(e.clientX-r.left)*1120/r.width-560,y=(e.clientY-r.top)*1120/r.height-560,a=dir*Math.PI/2;if(Math.abs(x*Math.cos(a)+y*Math.sin(a))<205&&y*Math.cos(a)-x*Math.sin(a)>260){duty=!duty;page(current)}};
+function scene(){
+const c=ctx('board');c.clearRect(0,0,1120,1120);c.save();c.translate(560,560);c.rotate(dir*Math.PI/2);c.drawImage($('table'),-400,-400);
+c.drawImage(img.Console,-202,273,404,133);
+let active=power&&now>boot,k=power===2?'#ff9559':'#53efff';
+if(active){
+c.save();c.shadowColor=k;c.shadowBlur=6;
+for(let j=0;j<3;j++){let x=(j-1)*111;light(c,x,318,31,k+'48');for(let i=0;i<5;i++){let y=306+i*6;line(c,[[x-23,y],[x-13+31*(.5+.45*Math.sin(now*2+j+i*1.1)),y]],k,2)}}
+ring(c,40,317,14,k,2);line(c,[[40,317],[40+13*Math.sin(now*2),317-13*Math.cos(now*2)]],k,2);c.restore()}
+for(let x of [-73,73])for(let y of [407,551])line(c,[[x-Math.sign(x)*24,y],[x,y],[x,y-Math.sign(y-480)*23]],'#efbc62',5);
+if(duty){
+function oval(x,y,w,h,col){c.beginPath();c.ellipse(x,y,w,h,0,0,tau);c.fillStyle=col;c.fill();c.strokeStyle='#0a1117';c.lineWidth=5;c.stroke()}
+oval(0,493,56,54,'#425761');oval(0,505,43,31,'#27323c');line(c,[[-25,502],[0,511],[25,502]],'#f3b648',7);
+for(let s of [-1,1]){let u=active?Math.sin(now*5+s):0;
+oval(s*48,453,18,28,'#485861');oval(s*(39+u*7),active?379+u*6:424,13,15,'#b18971')}
+oval(0,438,46,49,'#b38970');oval(0,444,49,44,'#293846');oval(0,435,42,34,'#556675');line(c,[[-25,440],[25,440]],'#e7b661',6);oval(-46,439,9,17,'#232930');oval(46,439,9,17,'#232930')
+}else{c.fillStyle='#e4ba6b';c.font='26px sans-serif';c.textAlign='center';c.fillText('操作位',0,489)}
+c.restore()
+}
+function loop(ms){now+=Math.min(.07,(ms-then)/1000);then=ms;table();scene();requestAnimationFrame(loop)}
+Promise.all(Object.keys(sources).map(k=>{img[k]=new Image;img[k].src=sources[k];return img[k].decode()})).then(()=>loop(0)).catch(e=>$('state').textContent=e.message)
+</script></html>

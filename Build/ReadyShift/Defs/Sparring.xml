@@ -1,0 +1,63 @@
+<Defs>
+  <JobDef>
+    <defName>RS_Spar</defName>
+    <driverClass>ReadyShift.JobDriver_Spar</driverClass>
+    <reportString>attending practice at TargetA.</reportString>
+    <suspendable>false</suspendable>
+    <playerInterruptible>true</playerInterruptible>
+    <casualInterruptible>false</casualInterruptible>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+    <neverShowWeapon>true</neverShowWeapon>
+  </JobDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RS_Mat</defName>
+    <label>unarmed practice mat</label>
+    <description>Two trainees face one another for non-contact footwork. Keep both positions clear.</description>
+    <thingClass>ReadyShift.DrillStation</thingClass>
+    <designationCategory>Misc</designationCategory>
+    <defaultPlacingRot>North</defaultPlacingRot><rotatable>true</rotatable>
+    <size>(2,1)</size>
+    <passability>Standable</passability>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <drawerType>RealtimeOnly</drawerType>
+    <graphicData><texPath>ReadyShift/C4/Mat</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>(2,1)</drawSize></graphicData>
+    <uiIconPath>ReadyShift/C4/MatIcon</uiIconPath>
+    <statBases><MaxHitPoints>120</MaxHitPoints><WorkToBuild>1950</WorkToBuild><Flammability>0.6</Flammability></statBases>
+    <costList><WoodLog>30</WoodLog></costList>
+    <building><isEdifice>true</isEdifice></building>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RS_Court</defName>
+    <label>practice weapon court</label>
+    <description>Simulated stick practice. Provide a sparring kit stand. No actual weapons are used.</description>
+    <thingClass>ReadyShift.DrillStation</thingClass>
+    <designationCategory>Misc</designationCategory>
+    <defaultPlacingRot>North</defaultPlacingRot><rotatable>true</rotatable>
+    <size>(5,3)</size>
+    <passability>Standable</passability>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <drawerType>RealtimeOnly</drawerType>
+    <graphicData><texPath>ReadyShift/C4/Court</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>(5,3)</drawSize></graphicData>
+    <uiIconPath>ReadyShift/C4/CourtIcon</uiIconPath>
+    <statBases><MaxHitPoints>300</MaxHitPoints><WorkToBuild>7800</WorkToBuild><Flammability>0.6</Flammability></statBases>
+    <costList><WoodLog>120</WoodLog></costList>
+    <building><isEdifice>true</isEdifice></building>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RS_Seats</defName>
+    <label>training bench</label>
+    <description>One coach and one observer. Keep both seats within ten tiles of the practice area with a clear view.</description>
+    <thingClass>ReadyShift.DrillStation</thingClass>
+    <designationCategory>Misc</designationCategory>
+    <defaultPlacingRot>North</defaultPlacingRot><rotatable>true</rotatable>
+    <size>(2,1)</size>
+    <passability>Standable</passability>
+    <altitudeLayer>Building</altitudeLayer>
+    <drawerType>RealtimeOnly</drawerType>
+    <graphicData><texPath>ReadyShift/C4/Seats</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>(2,1)</drawSize></graphicData>
+    <uiIconPath>ReadyShift/C4/SeatsIcon</uiIconPath>
+    <statBases><MaxHitPoints>120</MaxHitPoints><WorkToBuild>1950</WorkToBuild><Flammability>0.6</Flammability></statBases>
+    <costList><WoodLog>30</WoodLog></costList>
+    <building><isEdifice>true</isEdifice></building>
+  </ThingDef>
+</Defs>

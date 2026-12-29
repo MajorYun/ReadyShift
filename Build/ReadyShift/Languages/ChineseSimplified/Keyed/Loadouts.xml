@@ -1,0 +1,69 @@
+<LanguageData>
+  <RS4_Title>个人整备 · 日常与战斗套装</RS4_Title>
+  <RS4_Short>个人整备</RS4_Short>
+  <RS4_Free>未绑定</RS4_Free>
+  <RS4_Eject>取出物品</RS4_Eject>
+  <RS4_EjectTip>从柜中取出一件物品，保留个人归属。</RS4_EjectTip>
+  <RS4_Unsaved>先保存穿戴或添加装备</RS4_Unsaved>
+  <RS4_NoStore>请建造并绑定个人衣柜或战备柜</RS4_NoStore>
+  <RS4_Missing>缺件 · </RS4_Missing>
+  <RS4_Full>柜内空间不足，先取出部分物品</RS4_Full>
+  <RS4_Heavy>预计超重 </RS4_Heavy>
+  <RS4_Cannot>请先解除征召，并确保人员清醒、安全且无待处理伤势或排队指令</RS4_Cannot>
+  <RS4_Occupied>操作位置已被占用</RS4_Occupied>
+  <RS4_Interrupted>整备中断，请检查背包与柜内物品后重试</RS4_Interrupted>
+  <RS4_Unbind>解除绑定，物品保留在原柜</RS4_Unbind>
+  <RS4_Store>柜内</RS4_Store>
+  <RS4_Self>随身</RS4_Self>
+  <RS4_None>附近没有可添加的装备</RS4_None>
+  <RS4_Day>日常套装</RS4_Day>
+  <RS4_Battle>战斗套装</RS4_Battle>
+  <RS4_Active>使用中</RS4_Active>
+  <RS4_Capture>保存当前穿戴</RS4_Capture>
+  <RS4_Add>添加</RS4_Add>
+  <RS4_Reset>清空配置</RS4_Reset>
+  <RS4_Keep>保留未指定且不冲突的装备</RS4_Keep>
+  <RS4_Blank>空套装</RS4_Blank>
+  <RS4_Primary>主武器</RS4_Primary>
+  <RS4_SetMain>设为主武</RS4_SetMain>
+  <RS4_AtDesk>仅换装</RS4_AtDesk>
+  <RS4_Ready>可换装</RS4_Ready>
+  <RS4_Bind>绑定个人柜</RS4_Bind>
+  <RS4_Locate>定位</RS4_Locate>
+  <RS4_Auto>解除征召后安全 15 秒自动归还</RS4_Auto>
+  <RS4_Busy>整备中</RS4_Busy>
+  <RS4_Pending>等待安全归还</RS4_Pending>
+  <RS4_Manual>套装管理中</RS4_Manual>
+  <RS4_Vanilla>原版服装管理</RS4_Vanilla>
+  <RS4_Release>恢复原版管理</RS4_Release>
+  <RS4_Daily>日常 / 归还</RS4_Daily>
+  <RS4_Mobilize>整备出战</RS4_Mobilize>
+  <RS4_Standby>保持战备</RS4_Standby>
+  <RS4_Cancel>取消整备</RS4_Cancel>
+  <RS4_Emergency>紧急应战</RS4_Emergency>
+  <RS4_Layer>保留层</RS4_Layer>
+  <RS4_Carry>取件途中会超重，请先穿背具或分批整备。</RS4_Carry>
+  <RS4_LostBox>原战备柜不在本地图，已保留出战记录</RS4_LostBox>
+  <RS4_NeedLocker>请先绑定个人战备柜</RS4_NeedLocker>
+  <RS4_NeedHome>请先绑定卧室衣柜</RS4_NeedHome>
+  <RS4_Home>卧室衣柜</RS4_Home>
+  <RS4_Field>战备柜</RS4_Field>
+  <RS4_Connect>绑定</RS4_Connect>
+  <RS4_DefaultSet>日常 1</RS4_DefaultSet>
+  <RS4_New>新增日常套装</RS4_New>
+  <RS4_Rename>重命名</RS4_Rename>
+  <RS4_Delete>删除当前预设</RS4_Delete>
+  <RS4_DeleteTip>只删除这份预设，柜内实物和当前穿戴保持不变。</RS4_DeleteTip>
+  <RS4_Profiles>管理套装</RS4_Profiles>
+  <RS4_Original>出战前实际穿戴</RS4_Original>
+  <RS4_Forget>放弃本次归还记录</RS4_Forget>
+  <RS4_ForgetTip>停止自动归还并清除出战记录，原柜和身上的物品不会移动。确认后需手动换装。</RS4_ForgetTip>
+  <RS4_OriginInfo>从原战备柜恢复，预设不受影响</RS4_OriginInfo>
+  <RS4_Restore>恢复出战前</RS4_Restore>
+  <RS4_WearDay>换日常装</RS4_WearDay>
+  <RS4_Name>套装名称（最多 24 字）</RS4_Name>
+  <RS4_Save>保存</RS4_Save>
+  <RS4_NameError>名称不能为空、重复或包含尖括号</RS4_NameError>
+  <RS4_Stow>随身武器受锁定，暂不能收回</RS4_Stow>
+  <RS4_RouteOther>物品在另一座柜内，请先取出</RS4_RouteOther>
+</LanguageData>

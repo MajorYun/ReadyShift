@@ -1,0 +1,145 @@
+<Defs>
+  <JobDef>
+    <defName>RS_Drill</defName>
+    <driverClass>ReadyShift.JobDriver_Drill</driverClass>
+    <reportString>training at TargetA.</reportString>
+    <suspendable>false</suspendable>
+    <playerInterruptible>true</playerInterruptible>
+  </JobDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RS_Lane</defName>
+    <label>firing position</label>
+    <description>Face the target 3–12 tiles away. Place a backstop directly behind it. Requires a shooting kit stand. Keep the lane clear.</description>
+    <thingClass>ReadyShift.DrillStation</thingClass>
+    <designationCategory>Misc</designationCategory>
+    <defaultPlacingRot>North</defaultPlacingRot><rotatable>true</rotatable>
+    <size>(1,1)</size>
+    <passability>Standable</passability>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <drawerType>RealtimeOnly</drawerType>
+    <graphicData><texPath>ReadyShift/C3/Lane</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>(1,1)</drawSize></graphicData>
+    <uiIconPath>ReadyShift/C3/LaneIcon</uiIconPath>
+    <statBases><MaxHitPoints>80</MaxHitPoints><WorkToBuild>550</WorkToBuild><Flammability>0.8</Flammability></statBases>
+    <costList><WoodLog>10</WoodLog></costList>
+    <building><isEdifice>true</isEdifice></building>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RS_Target</defName>
+    <label>fixed target</label>
+    <description>Align the center with the firing position and place a backstop one tile behind.</description>
+    <thingClass>ReadyShift.DrillStation</thingClass>
+    <designationCategory>Misc</designationCategory>
+    <defaultPlacingRot>North</defaultPlacingRot><rotatable>true</rotatable>
+    <size>(1,1)</size>
+    <passability>Impassable</passability>
+    <altitudeLayer>Building</altitudeLayer>
+    <drawerType>RealtimeOnly</drawerType>
+    <graphicData><texPath>ReadyShift/C3/Target</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>(1,1)</drawSize></graphicData>
+    <uiIconPath>ReadyShift/C3/TargetIcon</uiIconPath>
+    <statBases><MaxHitPoints>125</MaxHitPoints><WorkToBuild>1375</WorkToBuild><Flammability>0.8</Flammability></statBases>
+    <costList><WoodLog>25</WoodLog></costList>
+    <building><isEdifice>true</isEdifice></building>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RS_Rail</defName>
+    <label>moving target rail</label>
+    <description>Align the middle of the rail with the shooter. The light tracks a simulated moving target.</description>
+    <thingClass>ReadyShift.DrillStation</thingClass>
+    <designationCategory>Misc</designationCategory><researchPrerequisites><li>MicroelectronicsBasics</li></researchPrerequisites>
+    <defaultPlacingRot>North</defaultPlacingRot><rotatable>true</rotatable>
+    <size>(3,1)</size>
+    <passability>Impassable</passability>
+    <altitudeLayer>Building</altitudeLayer>
+    <drawerType>RealtimeOnly</drawerType>
+    <graphicData><texPath>ReadyShift/C3/Rail</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>(3,1)</drawSize></graphicData>
+    <uiIconPath>ReadyShift/C3/RailIcon</uiIconPath>
+    <statBases><MaxHitPoints>275</MaxHitPoints><WorkToBuild>4125</WorkToBuild><Flammability>0.2</Flammability></statBases>
+    <costList><Steel>75</Steel></costList>
+    <building><isEdifice>true</isEdifice></building>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RS_Stop</defName>
+    <label>range backstop</label>
+    <description>Place immediately behind the center of a practice target.</description>
+    <thingClass>ReadyShift.DrillStation</thingClass>
+    <designationCategory>Misc</designationCategory>
+    <defaultPlacingRot>North</defaultPlacingRot><rotatable>true</rotatable>
+    <size>(1,1)</size>
+    <passability>Impassable</passability>
+    <altitudeLayer>Building</altitudeLayer>
+    <drawerType>RealtimeOnly</drawerType>
+    <graphicData><texPath>ReadyShift/C3/Stop</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>(1,1)</drawSize></graphicData>
+    <uiIconPath>ReadyShift/C3/StopIcon</uiIconPath>
+    <statBases><MaxHitPoints>140</MaxHitPoints><WorkToBuild>1650</WorkToBuild><Flammability>0.8</Flammability></statBases>
+    <costList><WoodLog>30</WoodLog></costList>
+    <building><isEdifice>true</isEdifice></building>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RS_Dummy</defName>
+    <label>sparring dummy</label>
+    <description>Leave the front open. Requires a sparring kit stand.</description>
+    <thingClass>ReadyShift.DrillStation</thingClass>
+    <designationCategory>Misc</designationCategory>
+    <defaultPlacingRot>North</defaultPlacingRot><rotatable>true</rotatable>
+    <size>(1,1)</size><hasInteractionCell>true</hasInteractionCell><interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <passability>Impassable</passability>
+    <altitudeLayer>Building</altitudeLayer>
+    <drawerType>RealtimeOnly</drawerType>
+    <graphicData><texPath>ReadyShift/C3/Dummy</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>(1,1)</drawSize></graphicData>
+    <uiIconPath>ReadyShift/C3/DummyIcon</uiIconPath>
+    <statBases><MaxHitPoints>155</MaxHitPoints><WorkToBuild>1925</WorkToBuild><Flammability>0.8</Flammability></statBases>
+    <costList><WoodLog>35</WoodLog></costList>
+    <building><isEdifice>true</isEdifice></building>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RS_Weights</defName>
+    <label>weight rack</label>
+    <description>Leave the front accessible for conditioning. No practice kit required.</description>
+    <thingClass>ReadyShift.DrillStation</thingClass>
+    <designationCategory>Misc</designationCategory>
+    <defaultPlacingRot>North</defaultPlacingRot><rotatable>true</rotatable>
+    <size>(2,1)</size><hasInteractionCell>true</hasInteractionCell><interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <passability>Impassable</passability>
+    <altitudeLayer>Building</altitudeLayer>
+    <drawerType>RealtimeOnly</drawerType>
+    <graphicData><texPath>ReadyShift/C3/Weights</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>(2,1)</drawSize></graphicData>
+    <uiIconPath>ReadyShift/C3/WeightsIcon</uiIconPath>
+    <statBases><MaxHitPoints>245</MaxHitPoints><WorkToBuild>3575</WorkToBuild><Flammability>0.2</Flammability></statBases>
+    <costList><Steel>65</Steel></costList>
+    <building><isEdifice>true</isEdifice></building>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RS_RangeKit</defName>
+    <label>shooting kit stand</label>
+    <description>Lends one set of goggles and a simulator. No ammunition or combat equipment is used.</description>
+    <thingClass>ReadyShift.DrillStation</thingClass>
+    <designationCategory>Misc</designationCategory>
+    <defaultPlacingRot>North</defaultPlacingRot><rotatable>true</rotatable>
+    <size>(1,1)</size><hasInteractionCell>true</hasInteractionCell><interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <passability>Impassable</passability>
+    <altitudeLayer>Building</altitudeLayer>
+    <drawerType>RealtimeOnly</drawerType>
+    <graphicData><texPath>ReadyShift/C3/RangeKit</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>(1,1)</drawSize></graphicData>
+    <uiIconPath>ReadyShift/C3/RangeKitIcon</uiIconPath>
+    <statBases><MaxHitPoints>170</MaxHitPoints><WorkToBuild>2200</WorkToBuild><Flammability>0.2</Flammability></statBases>
+    <costList><Steel>40</Steel></costList>
+    <building><isEdifice>true</isEdifice></building>
+  </ThingDef>
+  <ThingDef ParentName="BuildingBase">
+    <defName>RS_SparKit</defName>
+    <label>sparring kit stand</label>
+    <description>Lends a practice stick and pads to one trainee at a time. Leave the front open.</description>
+    <thingClass>ReadyShift.DrillStation</thingClass>
+    <designationCategory>Misc</designationCategory>
+    <defaultPlacingRot>North</defaultPlacingRot><rotatable>true</rotatable>
+    <size>(1,1)</size><hasInteractionCell>true</hasInteractionCell><interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <passability>Impassable</passability>
+    <altitudeLayer>Building</altitudeLayer>
+    <drawerType>RealtimeOnly</drawerType>
+    <graphicData><texPath>ReadyShift/C3/SparKit</texPath><graphicClass>Graphic_Multi</graphicClass><drawSize>(1,1)</drawSize></graphicData>
+    <uiIconPath>ReadyShift/C3/SparKitIcon</uiIconPath>
+    <statBases><MaxHitPoints>140</MaxHitPoints><WorkToBuild>1650</WorkToBuild><Flammability>0.8</Flammability></statBases>
+    <costList><WoodLog>30</WoodLog></costList>
+    <building><isEdifice>true</isEdifice></building>
+  </ThingDef>
+</Defs>

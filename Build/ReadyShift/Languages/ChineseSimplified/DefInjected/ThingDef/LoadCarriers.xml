@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <RS_Basket.label>编织背篓</RS_Basket.label>
+  <RS_Basket.description>木条撑起编织篮身，绳结固定肩带。材料易得，适合短途采集。\n\n标准体型负重上限增加 4 kg，自重 1 kg，净增 3 kg。小体型的净增量不超过基础负重的 60%。使用独立背具槽。</RS_Basket.description>
+  <RS_Satchel.label>皮革行囊</RS_Satchel.label>
+  <RS_Satchel.description>柔韧皮革和卷毯组成的旅行背包，适合日常工作与狩猎。\n\n标准体型负重上限增加 7 kg，自重 1 kg，净增 6 kg。小体型的净增量不超过基础负重的 60%。使用独立背具槽。</RS_Satchel.description>
+  <RS_Frame.label>钢架行军背包</RS_Frame.label>
+  <RS_Frame.description>外置钢架将重量分散到腰背，适合集中携带远征物资。\n\n标准体型负重上限增加 12 kg，自重 2 kg，净增 10 kg。小体型的净增量不超过基础负重的 60%。使用独立背具槽。</RS_Frame.description>
+  <RS_Tactical.label>复合纤维战术背具</RS_Tactical.label>
+  <RS_Tactical.description>复合纤维与快拆扣减轻了背具自重。为需要保持机动的战士设计。\n\n标准体型负重上限增加 15 kg，自重 1.5 kg，净增 13.5 kg。小体型的净增量不超过基础负重的 60%。使用独立背具槽。</RS_Tactical.description>
+  <RS_Powered.label>动力承重架</RS_Powered.label>
+  <RS_Powered.description>助力支架将重物固定在脊柱两侧。自带电源，移动速度降低 0.15 格/秒。\n\n标准体型负重上限增加 24 kg，自重 4 kg，净增 20 kg。小体型的净增量不超过基础负重的 60%。使用独立背具槽。</RS_Powered.description>
+</LanguageData>

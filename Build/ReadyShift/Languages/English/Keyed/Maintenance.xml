@@ -1,0 +1,43 @@
+<LanguageData>
+  <RSC5_Service>Equipment service</RSC5_Service>
+  <RSC5_Help>Connect service benches, crafting stations and stores. Equipment below 65% is flagged automatically. Select an item and confirm its work order.</RSC5_Help>
+  <RSC5_All>All gear</RSC5_All>
+  <RSC5_Report>Reported</RSC5_Report>
+  <RSC5_Work>In service</RSC5_Work>
+  <RSC5_Ready>For pickup</RSC5_Ready>
+  <RSC5_Due>Expired</RSC5_Due>
+  <RSC5_Search>Search</RSC5_Search>
+  <RSC5_Skill>Crafting</RSC5_Skill>
+  <RSC5_Mend>Repair</RSC5_Mend>
+  <RSC5_Oil>Maintain</RSC5_Oil>
+  <RSC5_Worker>Assigned crafter</RSC5_Worker>
+  <RSC5_Choose>Choose colonist</RSC5_Choose>
+  <RSC5_Parts>Parts</RSC5_Parts>
+  <RSC5_Time>Work</RSC5_Time>
+  <RSC5_MendTip>Restore to 90% at the matching production station and service bench. Quality, charges and ownership stay unchanged.</RSC5_MendTip>
+  <RSC5_OilTip>Requires 85% durability. Lasts 48 h. Aiming or melee cooldown −3%, worn armor protection +2%. Refreshes without stacking.</RSC5_OilTip>
+  <RSC5_Spare>Reserve a backup for this owner</RSC5_Spare>
+  <RSC5_Reserved>Backup reserved. Collect it through combat loadout.</RSC5_Reserved>
+  <RSC5_NoSpare>No available backup of this type. Equipped gear stays with the owner.</RSC5_NoSpare>
+  <RSC5_Safe>Confirm the material and worker. The wearer attends without removing gear. Stored items are returned after service.</RSC5_Safe>
+  <RSC5_Start>Confirm work order</RSC5_Start>
+  <RSC5_Cancel>Interrupt service</RSC5_Cancel>
+  <RSC5_Empty>No matching gear. Check the filter and connected storage.</RSC5_Empty>
+  <RSC5_Invalid>Equipment unavailable</RSC5_Invalid>
+  <RSC5_Low>Maintenance requires at least 85% durability.</RSC5_Low>
+  <RSC5_Full>Already at the repair target.</RSC5_Full>
+  <RSC5_Unknown>No known crafting material. Service unavailable.</RSC5_Unknown>
+  <RSC5_Busy>Worker or owner unavailable. Check crafting ability, safety and other orders.</RSC5_Busy>
+  <RSC5_Conflict>Another repair job already owns this item.</RSC5_Conflict>
+  <RSC5_NeedBench>Link, power or free a station</RSC5_NeedBench>
+  <RSC5_Space>Check access, available carrying capacity and room for the owner.</RSC5_Space>
+  <RSC5_Short>Insufficient accessible material in one unreserved storage stack.</RSC5_Short>
+  <RSC5_Tailor>Tailoring bench</RSC5_Tailor>
+  <RSC5_Smith>Smithy</RSC5_Smith>
+  <RSC5_TableMachining>Machining table</RSC5_TableMachining>
+  <RSC5_FabricationBench>Fabrication bench</RSC5_FabricationBench>
+  <RSC5_Dropped>Service item left nearby. Original slot unavailable or order interrupted.</RSC5_Dropped>
+  <RSC5_Held>Equipment remains in the worker's inventory.</RSC5_Held>
+  <RSC5_Buff>Service remaining</RSC5_Buff>
+  <RSC5_NotBuff>No active maintenance</RSC5_NotBuff>
+</LanguageData>

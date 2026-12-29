@@ -1,0 +1,20 @@
+<LanguageData>
+  <RSC4_Title>Sparring</RSC4_Title>
+  <RSC4_Help>Both trainees must arrive. A coach of level 8 or higher grants 10% more melee XP to lower-level trainees. Observers gain recreation only.</RSC4_Help>
+  <RSC4_Distinct>Choose two trainees. Each person can take only one role.</RSC4_Distinct>
+  <RSC4_Rank>The coach needs melee level 8.</RSC4_Rank>
+  <RSC4_Seat>Select a reachable bench within ten tiles with a clear view. Check staff availability.</RSC4_Seat>
+  <RSC4_Melee>Melee</RSC4_Melee>
+  <RSC4_Aim>Shooting</RSC4_Aim>
+  <RSC4_Base>No combat expertise selected</RSC4_Base>
+  <RSC4_NativeFail>Check weapons, cooldown, reachability and the native duel spot. No RS rewards were issued.</RSC4_NativeFail>
+  <RSC4_None>None</RSC4_None>
+  <RSC4_Empty>Build or link a mat or court</RSC4_Empty>
+  <RSC4_First>First</RSC4_First>
+  <RSC4_Second>Second</RSC4_Second>
+  <RSC4_Coach>Coach</RSC4_Coach>
+  <RSC4_Watch>Observer</RSC4_Watch>
+  <RSC4_Native>AM friendly duel</RSC4_Native>
+  <RSC4_NoAM>Mat and court drills are simulated. Build a Melee Animation duel spot for native duels. Select expertise on the character card.</RSC4_NoAM>
+  <RSC4_AM>AM uses only the two trainees and its own spot. It manages equipment checks, spectators and rewards. Daily slots use RS drills.</RSC4_AM>
+</LanguageData>

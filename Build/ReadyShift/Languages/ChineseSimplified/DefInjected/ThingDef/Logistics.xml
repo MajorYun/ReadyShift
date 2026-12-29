@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <RS_Rack.label>六位长枪柜</RS_Rack.label>
+  <RS_Rack.description>公共军械储存设施，可存放 6 叠物品。使用储存筛选器设置收纳范围，在沙盘的设施连接页登记后可查看库存。请留出正面操作格。</RS_Rack.description>
+  <RS_Blades.label>短兵架</RS_Blades.label>
+  <RS_Blades.description>公共军械储存设施，可存放 3 叠物品。使用储存筛选器设置收纳范围，在沙盘的设施连接页登记后可查看库存。请留出正面操作格。</RS_Blades.description>
+  <RS_Armor.label>护甲柜</RS_Armor.label>
+  <RS_Armor.description>公共军械储存设施，可存放 2 叠物品。使用储存筛选器设置收纳范围，在沙盘的设施连接页登记后可查看库存。请留出正面操作格。</RS_Armor.description>
+  <RS_Crate.label>战术补给箱</RS_Crate.label>
+  <RS_Crate.description>公共军械储存设施，可存放 3 叠物品。使用储存筛选器设置收纳范围，在沙盘的设施连接页登记后可查看库存。请留出正面操作格。</RS_Crate.description>
+  <RS_Station.label>综合战备柜</RS_Station.label>
+  <RS_Station.description>公共军械储存设施，可存放 4 叠物品。使用储存筛选器设置收纳范围，在沙盘的设施连接页登记后可查看库存。请留出正面操作格。</RS_Station.description>
+</LanguageData>
